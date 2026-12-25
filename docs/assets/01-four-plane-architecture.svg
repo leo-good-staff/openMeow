@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" lang="zh-CN">
+<title>openMeow · 四平面与双总线：从一声猫叫到一次反馈</title>
+<rect x="1" y="1" width="1598" height="918" rx="30" fill="#FFFFFF" stroke="#CFDCE5" stroke-width="2"/>
+<circle cx="66" cy="45" r="23" fill="#006C60" stroke="none" stroke-width="1.6"/>
+<path d="M-17 -2 L-16 -17 L-6 -10 Q0 -12 6 -10 L16 -17 L17 -2 Q22 16 0 16 Q-22 16 -17 -2 Z M-8 0 v2 M8 0 v2 M-3 6 Q0 10 3 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(66 45) scale(0.83)"/>
+<text x="102" y="54" font-size="27" font-weight="700" fill="#132C42" text-anchor="start">openMeow</text>
+<path d="M260 31 L260 58" fill="none" stroke="#CFDCE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="283" y="53" font-size="20" font-weight="700" fill="#006C60" text-anchor="start">SYSTEM  /  系统总览</text>
+<text x="1363" y="53" font-size="20" font-weight="700" fill="#39536A" text-anchor="start">01  /  03</text>
+<rect x="1448" y="40" width="30" height="8" rx="4" fill="#006C60" stroke="none" stroke-width="1.6"/>
+<rect x="1485" y="40" width="30" height="8" rx="4" fill="#CFDCE5" stroke="none" stroke-width="1.6"/>
+<rect x="1522" y="40" width="30" height="8" rx="4" fill="#CFDCE5" stroke="none" stroke-width="1.6"/>
+<text x="44" y="117" font-size="43" font-weight="700" fill="#132C42" text-anchor="start">四平面与双总线：从一声猫叫到一次反馈</text>
+<rect x="44" y="144" width="1512" height="132" rx="18" fill="#E7F7F2" stroke="none" stroke-width="1.6"/>
+<text x="70" y="192" font-size="22" font-weight="700" fill="#006C60" text-anchor="start">Plane A</text>
+<text x="70" y="234" font-size="28" font-weight="700" fill="#132C42" text-anchor="start">静默采集</text>
+<path d="M302 168 L302 252" fill="none" stroke="#006C60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="351" cy="209" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M-8 -17 L-16 -13 L-11 -3 L-14 14 Q0 20 14 14 L11 -3 L16 -13 L8 -17 C8 -7 -8 -7 -8 -17 Z M-3 -3 h6 v12 h-6 Z" fill="none" stroke="#006C60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(351 209) scale(1)"/>
+<text x="394" y="200" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">锁轴背心  ·  Snap-Pod</text>
+<text x="394" y="238" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">可水洗 · 0 扬声器 · 0 震动马达</text>
+<path d="M732 168 L732 252" fill="none" stroke="#006C60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="781" cy="209" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M-17 -2 L0 -16 L17 -2 M-13 -5 V14 H13 V-5 M0 -6 l7 3 V2 Q7 7 0 10 Q-7 7 -7 2 V-3 Z" fill="none" stroke="#006C60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(781 209) scale(1)"/>
+<text x="824" y="200" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">房间隐私节点</text>
+<text x="824" y="238" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">本地遮罩，无穿戴时降级</text>
+<path d="M1144 168 L1144 252" fill="none" stroke="#006C60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1193" cy="209" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M-15 4 V13 H15 V4 M0 5 V-15 M-7 -8 L0 -15 L7 -8" fill="none" stroke="#006C60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1193 209) scale(1)"/>
+<text x="1236" y="200" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">上传验证台</text>
+<text x="1236" y="238" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">录音、关键帧与食盆快照</text>
+<rect x="44" y="305" width="1512" height="76" rx="16" fill="#132C42" stroke="none" stroke-width="1.6"/>
+<rect x="66" y="323" width="108" height="40" rx="20.0" fill="#86E6CA" stroke="none" stroke-width="1.6"/>
+<text x="120.0" y="350.7" font-size="22" font-weight="700" fill="#132C42" text-anchor="middle">Bus A</text>
+<text x="198" y="351" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="start">RawEpisodeEnvelope</text>
+<path d="M730 322 L730 364" fill="none" stroke="#527085" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="760" y="351" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="start">宽因果窗  [ −20 s，信号核，+60 s ]</text>
+<text x="1191" y="351" font-size="22" font-weight="600" fill="#86E6CA" text-anchor="start">双锚点 RTC 校时  ·  七态幂等拼合</text>
+<rect x="44" y="412" width="716" height="223" rx="18" fill="#ECF4FF" stroke="none" stroke-width="1.6"/>
+<rect x="68" y="432" width="118" height="38" rx="19.0" fill="#24579E" stroke="none" stroke-width="1.6"/>
+<text x="127.0" y="458.35" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">Plane B</text>
+<text x="206" y="461" font-size="28" font-weight="700" fill="#132C42" text-anchor="start">意图识别内核</text>
+<text x="72" y="509" font-size="22" font-weight="700" fill="#24579E" text-anchor="start">四层工具</text>
+<text x="246" y="509" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">L1–L4 共 11 个纯领域工具</text>
+<text x="72" y="555" font-size="22" font-weight="700" fill="#24579E" text-anchor="start">三角色 Agent</text>
+<text x="246" y="555" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">声明式运行时或原生 Tool Calling</text>
+<text x="72" y="601" font-size="22" font-weight="700" fill="#24579E" text-anchor="start">证据与原型</text>
+<text x="246" y="601" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">PostgreSQL 17 + pgvector</text>
+<rect x="840" y="412" width="716" height="223" rx="18" fill="#F2EEFF" stroke="none" stroke-width="1.6"/>
+<rect x="864" y="432" width="118" height="38" rx="19.0" fill="#6245A4" stroke="none" stroke-width="1.6"/>
+<text x="923.0" y="458.35" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">Plane C</text>
+<text x="1002" y="461" font-size="28" font-weight="700" fill="#132C42" text-anchor="start">双环学习与四级清退</text>
+<text x="868" y="509" font-size="22" font-weight="700" fill="#6245A4" text-anchor="start">单猫示教</text>
+<text x="1042" y="509" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">反馈验真后更新这只猫的声纹原型</text>
+<text x="868" y="555" font-size="22" font-weight="700" fill="#6245A4" text-anchor="start">双周群训</text>
+<text x="1042" y="555" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">共享编码器换版前重建影子索引</text>
+<text x="868" y="601" font-size="22" font-weight="700" fill="#6245A4" text-anchor="start">分层清退</text>
+<text x="1042" y="601" font-size="22" font-weight="500" fill="#132C42" text-anchor="start">按轨回收媒体，保留黄金锚点</text>
+<path d="M771 509 L829 509" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M820.58 503.60 L829 509 L820.58 514.40" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M829 539 L771 539" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M779.42 544.40 L771 539 L779.42 533.60" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="44" y="666" width="1512" height="76" rx="16" fill="#132C42" stroke="none" stroke-width="1.6"/>
+<rect x="66" y="684" width="108" height="40" rx="20.0" fill="#A3CEFF" stroke="none" stroke-width="1.6"/>
+<text x="120.0" y="711.7" font-size="22" font-weight="700" fill="#132C42" text-anchor="middle">Bus B</text>
+<text x="198" y="712" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="start">IntentDecisionEvent  ⇄  FeedbackPort</text>
+<path d="M730 683 L730 725" fill="none" stroke="#527085" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="760" y="712" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="start">↓  判定、修订与 3 秒原声证据</text>
+<text x="1191" y="712" font-size="22" font-weight="600" fill="#A3CEFF" text-anchor="start">↑  主人确认、纠正或示教</text>
+<rect x="44" y="771" width="1512" height="132" rx="18" fill="#ECF4FF" stroke="none" stroke-width="1.6"/>
+<text x="70" y="819" font-size="22" font-weight="700" fill="#24579E" text-anchor="start">Plane D</text>
+<text x="70" y="861" font-size="28" font-weight="700" fill="#132C42" text-anchor="start">客户端与陪伴</text>
+<path d="M302 795 L302 879" fill="none" stroke="#24579E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="351" cy="836" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M-15 -12 H15 V8 H-2 L-10 15 V8 H-15 Z M-8 -2 h2 M-1 -2 h2 M6 -2 h2" fill="none" stroke="#24579E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(351 836) scale(1)"/>
+<text x="394" y="827" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">连续猫语聊天</text>
+<text x="394" y="865" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">四档表达，点播 3 秒证据胶囊</text>
+<path d="M732 795 L732 879" fill="none" stroke="#24579E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="781" cy="836" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M0 -9 Q-9 -15 -16 -12 V11 Q-8 8 0 14 Q8 8 16 11 V-12 Q9 -15 0 -9 V14" fill="none" stroke="#24579E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(781 836) scale(1)"/>
+<text x="824" y="827" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">小猫专属档案</text>
+<text x="824" y="865" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">方言改义与逐条记忆纠偏</text>
+<path d="M1144 795 L1144 879" fill="none" stroke="#24579E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1193" cy="836" r="28" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<path d="M-16 -5 H-10 L-2 -13 V13 L-10 5 H-16 Z M4 -7 Q11 0 4 7 M10 -13 Q23 0 10 13" fill="none" stroke="#24579E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1193 836) scale(1)"/>
+<text x="1236" y="827" font-size="23" font-weight="700" fill="#132C42" text-anchor="start">离体桌面伴侣</text>
+<text x="1236" y="865" font-size="20" font-weight="500" fill="#39536A" text-anchor="start">只在人端或离体设备发声</text>
+<path d="M401 279 L401 301" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406.40 292.58 L401 301 L395.60 292.58" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M401 384 L401 408" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406.40 399.58 L401 408 L395.60 399.58" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M401 638 L401 662" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406.40 653.58 L401 662 L395.60 653.58" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1199 663 L1199 639" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1193.60 647.42 L1199 639 L1204.40 647.42" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M401 745 L401 767" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M406.40 758.58 L401 767 L395.60 758.58" fill="none" stroke="#24579E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1199 768 L1199 746" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1193.60 754.42 L1199 746 L1204.40 754.42" fill="none" stroke="#6245A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
