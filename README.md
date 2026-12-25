@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" width="72" height="72" alt="openMeow">
+  <img src="docs/assets/logo.png" width="112" height="112" alt="openMeow">
 </p>
 
 <h1 align="center">openMeow</h1>
