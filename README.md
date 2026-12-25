@@ -1,158 +1,189 @@
-# openMeow
+<p align="center">
+  <strong>English</strong> · <a href="README_zh-CN.md">简体中文</a>
+</p>
 
-**把一声猫叫变成一条能回听、能质疑、能纠正的意图推测。** openMeow 把猫叫、身体动作和房间里发生的事放在同一条时间线上，学习每只猫自己的表达习惯。
+<p align="center">
+  <img src="docs/assets/logo.svg" width="72" height="72" alt="openMeow">
+</p>
 
-> **架构公开预览版** · 本仓库提供设计说明和高清架构图。业务代码将分阶段整理开源，当前版本还不能直接安装运行。
+<h1 align="center">openMeow</h1>
 
-- **护猫耳**　背心只采集，0 扬声器、0 震动马达。
-- **四平面、双总线**　采集设备和人类客户端可以分别替换。
-- **一份 90M 共享耳朵**　每只猫的声学方言用向量保存。
-- **三角色时间锁**　首次判定看不到后续结果，后续复核保留原判。
-- **四级数据清退**　按默认负载估算，稳态占用比全留一年少约 **96.8%**。
-- **四档诚实表达**　每条翻译附 3 秒原声证据，听不懂时可以当场教。
+<p align="center">Learn what each cat’s meow might mean from sound, movement and context.</p>
 
-## 01　从一声猫叫到一条消息
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Architecture_Preview-006C60?style=flat-square&amp;labelColor=132C42" alt="Status: Architecture Preview">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
+  <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
+  <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
+</p>
 
-猫在食盆旁叫了一声。它想吃饭，还是想让你跟过去？如果系统先看到它后来吃了东西，再把“我饿了”记为当时的预测，就无法知道它究竟听懂了多少。openMeow 把**当时的判断** 和 **事后的验证**分开保存。
+<p align="center">
+  <a href="#01-architecture">Architecture</a> ·
+  <a href="#02-dual-loop-learning">Dual-Loop Learning</a> ·
+  <a href="#03-time-lock-and-expression">Time-Lock &amp; Expression</a> ·
+  <a href="#module-layering">Modules</a> ·
+  <a href="#current-progress-and-roadmap">Roadmap</a>
+</p>
 
-![采集插件经总线 A 送入识别内核，内核与双环学习交换证据，总线 B 向客户端投递消息并接收反馈](docs/assets/01-four-plane-architecture.png)
+**What did that meow mean?** openMeow puts a cat’s voice, movement and surroundings on one timeline. You can replay the sound, question the interpretation and teach the system what that call means for your cat.
 
-[放大查看四平面架构图（SVG）](docs/assets/01-four-plane-architecture.svg)
+> **Architecture preview** · This repository contains the design and high-resolution diagrams. We plan to release the code in stages. There’s no installable package yet.
 
-### 为什么把传感器移到背上
+- **Silent vest** — The wearable only records. It has no speaker or vibration motor.
+- **Four planes, two buses** — Sensors and client apps can change independently.
+- **One shared audio encoder** — A 90-million-parameter model turns calls into vectors. Each cat has its own dialect library.
+- **Three roles, one time-lock** — The first prediction can’t use later evidence. Reviews preserve the original.
+- **Four storage tiers** — At the assumed workload, steady-state storage is about **96.8%** lower than keeping a full year of recordings.
+- **Four ways to respond** — Each interpretation comes with three seconds of original audio. When the system is unsure, you can teach it on the spot.
 
-项圈会绕颈部转动，猫低头喝水时，传感器的朝向也可能改变。设计中的 **Snap-Pod** 快拆采集模块固定在肩胛骨后方的脊柱中线上，目标重量 **< 28 g**。拆下模块后，背心可以水洗。外向麦克风录猫叫，贴背麦克风记录织物摩擦，惯性测量单元（IMU）记录姿态。原声回放和可选配音只在人类客户端或离体桌面伴侣上播放。
+## 01 Architecture
 
-猫没穿背心时，房间节点可在本地遮罩人像，上传台也能接收 WAV 或 FLAC 录音及可选快照。系统明确记录缺失的轨道，无穿戴时置信度上限为 **0.85**。
+A cat meows by the food bowl. Is it hungry, or does it want you to follow it? If the system sees the cat eat before it predicts “I’m hungry,” there’s no way to tell how much it learned from the meow. openMeow stores **the initial prediction** and **the later outcome** separately.
 
-### 两条总线各传什么
+![Capture devices send evidence over Bus A. The recognition and learning planes exchange evidence. Bus B delivers decisions to clients and carries feedback back to the system.](docs/assets/en/01-four-plane-architecture.png)
 
-**Bus A** 用 `RawEpisodeEnvelope` 封装一次事件。宽因果窗从发声前 20 秒开始，覆盖发声本身（信号核），再记录声音结束后 60 秒的结果。背心可以离线缓存，补传时用两个同步锚点估计实时时钟（RTC）的偏差和漂移。窗口容纳后续证据，实时解译器只读其中已经发生的部分。
+[View the four-plane architecture in detail (SVG)](docs/assets/en/01-four-plane-architecture.svg)
 
-**Bus B** 用 `IntentDecisionEvent` 投递首判或修订，客户端通过 `FeedbackPort` 送回确认或纠正。聊天、档案、桌面设备共用同一份判定，显示方式和播放设备由客户端选择。
+### Why mount the sensors on the back?
 
-### 背心晚传了一段录音怎么办
+A collar can rotate when a cat lowers its head to drink. The proposed **Snap-Pod** sits along the spine just behind the shoulder blades. It has a target weight of **under 28 g** and detaches so the vest can be washed.
 
-下面是 Bus A 的七状态拼合流程。首次等待从信号结束时算起，补传截止时间从后续 60 秒观察窗结束时算起。
+An outward-facing microphone captures calls. A second microphone against the back picks up fabric noise, and an inertial measurement unit (IMU) tracks posture. Only a human-facing client or a separate desktop companion plays recordings or optional voiceovers.
+
+Without the vest, a room sensor can mask people locally. The upload console also accepts WAV or FLAC recordings with optional snapshots. The system marks missing tracks explicitly and caps confidence at **0.85** when the cat isn’t wearing the vest.
+
+### What travels over the two buses?
+
+**Bus A** packages an episode in a `RawEpisodeEnvelope`. The window starts 20 seconds before the call, includes the call itself and extends 60 seconds beyond it. The vest can buffer recordings offline. On upload, two synchronization points help estimate offset and drift in the real-time clock (RTC). The interpreter can only read evidence available at prediction time.
+
+**Bus B** delivers the first prediction and any revisions as `IntentDecisionEvent` messages. Clients return confirmations or corrections through `FeedbackPort`. Chat, profiles and desktop devices share the same decision. Each client chooses how to display it and where to play audio.
+
+### What if the vest uploads late?
+
+Bus A assembles tracks using seven states. The initial wait starts when the call ends. The late-upload deadline is measured from the end of the 60-second observation window.
 
 ```mermaid
 stateDiagram-v2
-    state "等待各轨" as AWAITING_TRACKS
-    state "首版齐轨" as READY_REV1
-    state "首版降级" as DEGRADED_REV1
-    state "校验补传" as VALIDATING_LATE
-    state "已追加新版" as MERGED_REV_N
-    state "隔离待核" as QUARANTINED
-    state "最终封口" as SEALED_FINAL
+    state "Waiting for tracks" as AWAITING_TRACKS
+    state "Complete first revision" as READY_REV1
+    state "Partial first revision" as DEGRADED_REV1
+    state "Checking late data" as VALIDATING_LATE
+    state "New revision appended" as MERGED_REV_N
+    state "Quarantined" as QUARANTINED
+    state "Sealed" as SEALED_FINAL
     [*] --> AWAITING_TRACKS
-    AWAITING_TRACKS --> READY_REV1 : 5 秒内齐轨
-    AWAITING_TRACKS --> DEGRADED_REV1 : 超时或无穿戴
-    READY_REV1 --> VALIDATING_LATE : 收到新块
-    DEGRADED_REV1 --> VALIDATING_LATE : 收到新块
-    VALIDATING_LATE --> MERGED_REV_N : 通过并通知裁判
-    MERGED_REV_N --> VALIDATING_LATE : 再次补传
-    VALIDATING_LATE --> QUARANTINED : 摘要冲突或归属不清
-    QUARANTINED --> MERGED_REV_N : 人工消歧
-    READY_REV1 --> SEALED_FINAL : 超过 24 小时
-    DEGRADED_REV1 --> SEALED_FINAL : 超过 24 小时
-    MERGED_REV_N --> SEALED_FINAL : 超过 24 小时
+    AWAITING_TRACKS --> READY_REV1 : All tracks within 5 s
+    AWAITING_TRACKS --> DEGRADED_REV1 : Timeout or no vest
+    READY_REV1 --> VALIDATING_LATE : New chunk
+    DEGRADED_REV1 --> VALIDATING_LATE : New chunk
+    VALIDATING_LATE --> MERGED_REV_N : Valid, notify judge
+    MERGED_REV_N --> VALIDATING_LATE : Another chunk
+    VALIDATING_LATE --> QUARANTINED : Digest mismatch or unclear source
+    QUARANTINED --> MERGED_REV_N : Manual resolution
+    READY_REV1 --> SEALED_FINAL : After 24 h
+    DEGRADED_REV1 --> SEALED_FINAL : After 24 h
+    MERGED_REV_N --> SEALED_FINAL : After 24 h
 ```
 
-同一数据块、同一摘要重复上传时，状态和版本号都不变。时钟未经校准的块也要隔离。观察窗结束后 24 小时内（含截止时刻）可多次补传，超时即封口。新证据只触发独立复核，首次判定始终可追溯。
+Uploading the same chunk with the same digest leaves both state and revision unchanged. Chunks from uncalibrated clocks go into quarantine. Multiple uploads can arrive up to and including the 24-hour deadline. After that, the episode is sealed. New evidence triggers an independent review and leaves the original prediction intact.
 
-## 02　共享听觉，分别学习方言
+## 02 Dual-loop learning
 
-![实时感知和单猫示教优先于群训，编码器通过黄金锚点重建声纹原型，下方列出四级清退策略与容量估算](docs/assets/02-dual-loop-and-eviction.png)
+![Real-time inference and individual feedback take priority over shared training. Short reference clips let the system rebuild each cat’s index. Four retention policies limit storage.](docs/assets/en/02-dual-loop-and-eviction.png)
 
-[放大查看双环学习与清退图（SVG）](docs/assets/02-dual-loop-and-eviction.svg)
+[View the two learning loops and eviction policies in detail (SVG)](docs/assets/en/02-dual-loop-and-eviction.svg)
 
-### 高频单猫示教
+### One shared encoder, a vector library for each cat
 
-给每只猫单独切换低秩微调权重（LoRA），会增加显存调度成本，也更难从少量示教中保住旧能力。openMeow 在图形处理器（GPU）上只常驻一份约 9,000 万参数的对比学习声学编码器，使用 avex 的 ESP-AVES2 模型。去摩擦时保留 **20–55 Hz** 的呼噜成分，每段声音编码为一个 **768 维单位向量**。
+Swapping low-rank adaptation (LoRA) weights for each cat complicates scheduling on the graphics processing unit (GPU). With only a few teaching examples, fine-tuning can also erode earlier skills. The GPU keeps one copy of **ESP-AVES2**, a contrastively trained audio encoder from avex with about **90 million parameters**. The audio pipeline suppresses fabric noise while preserving purrs at **20–55 Hz**. Each clip becomes a **768-dimensional unit vector**.
 
-主人确认那声猫叫是“带我去食盆”后，系统把样本放进这只猫的方言库。PostgreSQL 17 的向量扩展 `pgvector` 保存样本和意图原型。**质心**代表这类叫声的典型位置，**半径**表示它通常能变化多大。下一次先查这只猫的样本，再结合姿态和环境判断。
+Suppose you confirm that the call meant “Take me to my bowl.” That example goes into your cat’s dialect library. PostgreSQL 17 with `pgvector` stores the examples and a prototype for each intent. The **centroid** represents a typical call and the **radius** captures how much calls vary. Next time, openMeow looks up examples from this cat first, then weighs posture and context.
 
-唯一按猫单独保存的神经网络是约 **20 KB** 的脊柱运动一维卷积网络（1D-CNN）。设计采用权重空间编程（WSP），背心重穿后只校准首层旋转矩阵。更新声纹原型或运动模型前都要回放旧样本，任一旧意图召回率降幅超过 **2.0%** 就保留原版。
+The only neural network specific to each cat is a **20 KB** one-dimensional convolutional network (1D CNN) for spinal motion. When the vest goes back on, weight space programming (WSP) recalibrates just the rotation matrix in the first layer. Before updating either the motion model or the acoustic prototypes, the system replays past examples. If recall for any existing intent drops by more than **2.0%**, it keeps the previous version.
 
-### 低频群训换版
+### Updating the shared model every two weeks
 
-同一段声音经新版编码器处理后，向量的位置可能改变。只存旧向量，就很难重建每只猫的方言。为此，原始媒体层 **S1** 为每只猫的每个意图最多保留 **25 条、每条 3–5 秒**的净音，覆盖典型叫声、边界样本和主人示教。按 16 个意图估算约 **40 MB / 猫**，自定义方言另计。
+An encoder upgrade can move the same sound to a different point in vector space. Old vectors alone can’t reliably reconstruct a dialect. The raw media tier, **S1**, therefore keeps up to **25 clean clips of 3–5 seconds per intent per cat**. These anchors include typical calls, borderline cases and examples the owner taught. For 16 intents, they take an estimated **40 MB per cat**, plus space for custom dialects.
 
-计划每两周进行一次群训。切换编码器前，先用新版编码器重新处理这些黄金锚点，在旧索引旁建出一套影子索引。留出一只猫看跨猫泛化，用后续日期看跨天表现，再检查老猫已有意图是否混淆。三项通过后，数据库用一次 `flip()` 事务切换活动版本，旧版保留 **14 天**供回滚。数据库切换的原子性不能保证模型重载期间服务零中断。
+The plan is to train across cats every two weeks. Before switching versions, the new encoder processes the anchors again to build a shadow index alongside the live one. Three checks test whether it generalizes to a held-out cat, works on later days and still distinguishes familiar intents for cats it already knows.
 
-同一计算节点上，**P0 实时感知 > P1 单猫示教 > P2 群训**。同级先进先出，低优先级任务在批次边界让行。
+If all three pass, a single database transaction, `flip()`, switches the active version. The previous version stays available for **14 days** for rollback. The database switch is atomic, but reloading the model can still interrupt service.
 
-### 保留什么，什么时候删除
+On the same compute node, **P0 real-time inference** takes priority over **P1 individual feedback**, followed by **P2 shared training**. Jobs within a priority level run in arrival order. Lower-priority jobs yield between batches.
 
-| 数据层 | 默认策略 |
+### Four-tier eviction
+
+| Tier | Default policy |
 | --- | --- |
-| S1 原始媒体 | 视频 7 天，长音轨和 IMU 14 天，普通胶囊 30 天。黄金锚点只保护必要的短音轨。 |
-| S2 临时向量 | 问询结束或 48 小时未获回应后，清空临时向量。 |
-| S3 方言原型 | 每个意图超过 25 个样本时优先修剪冗余内点。回滚期结束后清理旧版向量。 |
-| S4 习惯档案 | 60 天未复现的自动习惯逐步降权。主人可以逐条修改、删除或关闭习惯参考。 |
+| S1 · Raw media | Keep video for 7 days, long audio and motion tracks for 14 days, and ordinary evidence clips for 30 days. Anchor protection covers only the necessary audio excerpts. |
+| S2 · Temporary vectors | Clear vectors when the question is resolved or after 48 hours without a reply. |
+| S3 · Dialect prototypes | Above 25 examples per intent, prune redundant examples near the center first. Remove old vectors after the rollback window closes. |
+| S4 · Habit profiles | Gradually reduce the weight of learned habits after 60 days without a recurrence. Owners can edit or delete entries and disable habit-based suggestions. |
 
-**到期后还要检查能否删除。** 事件需要结束或封口，满足已训练或同意图高度重复的条件，并排除锚点、收藏、观察保护和在途任务。第一步在同一数据库事务内记下待删除对象（墓碑），同时清空该轨道的文件地址。第二步才删文件，意外中断后可以安全重试。
+**Expiry starts a check.** The episode must have ended or been sealed. The sample must have been used for training or closely match another example of the same intent. Anchors, favorites, items under observation and tracks in active jobs are protected. A database transaction records the pending deletion as a tombstone and clears the track’s file address. A worker then deletes the file and can safely retry after an interruption.
 
-**96.8% 从哪里来？** 按每猫每天 40 次、每次 80 秒、26.192 MB 计算，全部保留一年约 382.4 GB。滚动媒体约 12.37 GB，加上约 0.04 GB 黄金锚点，稳态约 **12.41 GB / 猫**。按 `1 − 12.41 ÷ 382.4` 估算，节省约 **96.8%**。这是容量模型，实际占用会随活动频率、收藏和自定义方言变化。
+**Where does 96.8% come from?** Assume 40 episodes per cat per day, each lasting 80 seconds and taking 26.192 MB. Keeping everything for a year takes about 382.4 GB. Rolling storage uses about 12.37 GB plus 0.04 GB for anchors, or **12.41 GB per cat** at steady state. The estimated saving is `1 − 12.41 ÷ 382.4 ≈ 96.8%`. Actual usage depends on activity, favorites and custom dialects.
 
-## 03　谁能看见结果，谁能改变记忆
+## 03 Time-lock and expression
 
-![解译器在信号结束时锁定首次判定，裁判独立复核，策展师根据多次验真更新习惯。右侧展示四档表达及纠偏入口](docs/assets/03-three-role-timelock-expression.png)
+![The interpreter commits a prediction when the call ends. A judge checks later evidence, and a curator learns habits across sessions. Four response modes show what the evidence supports.](docs/assets/en/03-three-role-timelock-expression.png)
 
-[放大查看时间锁与四档表达图（SVG）](docs/assets/03-three-role-timelock-expression.svg)
+[View the time-lock and four response modes in detail (SVG)](docs/assets/en/03-three-role-timelock-expression.svg)
 
-三个智能体（Agent）可以采用声明式运行时，也可以原生调用工具（Tool Calling）。两种方式都受数据库基于角色的访问控制（RBAC）和工具权限约束。
+### How three roles enforce the time-lock
 
-1. **实时意图解译器**只看到信号结束时刻 `t_offset` 及之前的证据。数据库安全屏障视图挡住后续帧，解译器只能经 `decide()` 写入不可变首判。
-2. **异步结果裁判**在独立会话中查看后续 60 秒或主人反馈。只有它能按验真结果更新 S3。迟到证据若改变结论，裁判另发关联原判的修订事件。时间对齐较弱时只记录复核结果。
-3. **长期策展师**至少要有 3 个独立场次的验真记录，才能把自动习惯写进 S4。主人家规单独标记，不能覆盖眼前证据。清退与受控忘却由这一角色执行。
+The agents can run in a declarative runtime or use native tool calling. Both paths enforce the same database role-based access control (RBAC) and tool permissions.
 
-### 回到食盆旁的那一声
+1. **Real-time interpreter.** A database security-barrier view hides everything after `t_offset`, the instant the call ends. The interpreter can only use `decide()` to record the first prediction. That record is immutable.
+2. **Outcome judge.** In a separate session, the judge checks the next 60 seconds or the owner’s feedback. Only the judge can update S3 from verified outcomes. If late evidence changes the conclusion, a revision links back to the original. When clocks are poorly aligned, the judge records the review without updating S3.
+3. **Memory curator.** It takes verified observations from at least three independent sessions to add a learned habit to S4. Owner-defined house rules stay separate and can’t override present evidence. The curator also handles eviction and requests to forget a dialect.
 
-下面是同一场景下的四种示例。每条翻译都附 **3 秒原声证据胶囊**，主人可以先听，再决定是否纠正。
+### Four ways to answer at the food bowl
 
-| 表达档位 | 证据允许说到哪一步 |
+Every interpretation includes **three seconds of original audio**. Listen before you decide whether to correct it.
+
+| Response | What the evidence supports |
 | --- | --- |
-| `CONFIRMED` 确认 | 叫声落在熟悉的原型内，动作和环境也支持，才说“我想吃饭”。 |
-| `CANDIDATES` 候选 | 两种解释接近，列出“想吃饭”与“想让你跟过去”，请主人点选。 |
-| `CONFLICT` 矛盾 | “有呼噜声，但它在躲开食盆。”并列事实，暂停强化，不做医疗诊断。 |
-| `ABSTAIN` 未知 | “暂时听不懂。”主人可以就地示教。确认来自外部播放的声音不入训。 |
+| `CONFIRMED` | “I’m hungry.” The call matches a familiar prototype, and movement and context agree. |
+| `CANDIDATES` | “Feed me” and “Follow me” are both plausible. The owner can pick one. |
+| `CONFLICT` | “I hear purring, but the cat is backing away from the bowl.” Report both observations and pause learning. The system makes no medical diagnosis. |
+| `ABSTAIN` | “I’m not sure yet.” The owner can teach the meaning now. Confirmed playback from another device is excluded from training. |
 
-主人在专属档案里可以**改义并保留样本**，也可以逐条修正记忆。确认一键忘却自定义方言时，系统移除对应原型、处理关联习惯，并把符合条件的音频纳入墓碑清退。删除本地记录不会撤销共享模型已经完成的训练。
+In a cat’s profile, you can **change a meaning and keep the example** or correct individual memories. Confirming a request to forget a custom dialect removes its prototypes, updates related habits and queues eligible audio for deletion. Deleting local records can’t undo training the shared model has already completed.
 
-## 工程分层
+## Module layering
 
-家庭常驻节点负责接入、数据库和媒体管理，本地 GPU 节点负责计算。七个 Python 子包通过数据契约和工具接口协作。
+An always-on home node handles ingestion, the database and media. A local GPU node runs compute jobs. Seven Python packages communicate through data contracts and tool interfaces.
 
-| 子包 | 职责 |
+| Package | Responsibility |
 | --- | --- |
-| `contracts` | 定义双总线消息、反馈类型和生命周期，不读写外部存储。 |
-| `ingest` | 封装上传、对时、拼合迟到数据，显式标记缺轨。 |
-| `storage` | 管理媒体、数据库权限、向量原型、档案版本和墓碑回收。 |
-| `queue_worker` | 按三级优先级调度推理、示教和群训。 |
-| `tools` | 提供 11 个领域工具，分为 L1 感知、L2 检索、L3 写入、L4 演进。 |
-| `agents` | 适配运行时，隔离三角色会话，约束四档表达。 |
-| `api_web` | 连接上传台、聊天、证据回放、反馈和档案编辑。 |
+| `contracts` | Defines messages for both buses, feedback types and lifecycles without accessing external storage. |
+| `ingest` | Handles uploads, aligns clocks, assembles late data and marks missing tracks. |
+| `storage` | Manages media, database permissions, vector prototypes, profile versions and tombstone cleanup. |
+| `queue_worker` | Schedules inference, individual feedback and shared training at three priority levels. |
+| `tools` | Exposes 11 domain tools across L1 perception, L2 retrieval, L3 writes and L4 model evolution. |
+| `agents` | Adapts the runtime, separates role sessions and enforces the four response modes. |
+| `api_web` | Connects uploads, chat, evidence playback, feedback and profile editing. |
 
-## 当前进展与路线图
+## Current progress and roadmap
 
-### 已打通的能力（原型阶段）
+### What works in the prototype
 
-- **共享声学编码**：本地 GPU 已跑通约 **90M** 参数的开源生物声学模型 **ESP-AVES2**，预热后单次声纹提取约 **100 ms**；在合成摩擦噪声下，**20–55 Hz** 呼噜成分与干净参考的相关性 **> 0.97**。
-- **可纠正的单猫记忆**：支持单猫示教建词、档案改义与忘却；模型更新前会回放旧样本，旧意图召回率降幅须 **≤ 2.0%**。四级数据清退闭环已打通。
-- **端到端 Web 原型**：已可完成“上传录音 → 解译卡片 → 3 秒原声回放 → 专属档案改义 / 忘却”的完整体验。
+- **Shared audio encoder.** On a local GPU, the open-source ESP-AVES2 bioacoustics model takes about **100 ms** to extract an embedding after warm-up. With synthetic fabric noise, the recovered **20–55 Hz** purr signal had a correlation **above 0.97** with the clean reference.
+- **Editable per-cat memory.** Owners can teach, relabel and forget calls. Updates replay old examples and limit the recall drop for each existing intent to **2.0%**. The prototype also implements all four eviction tiers.
+- **Web experience.** Upload a recording, read the interpretation, replay three seconds of audio, then edit or forget the meaning in the cat’s profile.
 
-### 开源路线图
+### Open-source roadmap
 
-- [x] 四平面双总线架构设计、声学原型库与数据清退闭环原型
-- [x] 90M 共享声学编码器推理与低频呼噜保留管线验证
-- [ ] **真实家庭多猫验证**：基于真实自然猫叫检验跨猫泛化与 `+60s` 行为验真效果
-- [ ] **大模型多模态表达联调**：接入在线 / 本地多模态模型，完善三角色自然语言表达与成本优化
-- [ ] **代码分阶段开源**：按模块整理文档、接口示例与可独立运行的服务代码
-- [ ] **硬件与离体终端**：`< 28 g` 锁轴背心 **Snap-Pod** 结构 / 固件打样、本地人像遮罩摄像头节点与离体桌面陪伴端
+- [x] Design the four planes and two buses, and prototype acoustic memory and eviction.
+- [x] Run the shared 90M encoder and verify low-frequency purr preservation.
+- [ ] **Multi-cat households.** Evaluate generalization on natural calls and check predictions against the next 60 seconds of behavior.
+- [ ] **Multimodal responses.** Connect hosted and local models, refine how the three roles communicate and measure running costs.
+- [ ] **Code releases.** Publish documentation, interface examples and runnable services in stages.
+- [ ] **Hardware.** Prototype the under-28 g Snap-Pod vest module and firmware, a room camera with local privacy masking and a separate desktop companion.
 
-当前仍处于架构与原型验证阶段，真实家庭环境下的多猫识别效果与物理背心样机仍在持续推进中。
+The project is still at the architecture and prototype stage. Performance in real multi-cat homes and the physical vest design remain open questions.
 
-## 许可
+## License
 
-本预览版的文字和架构图采用 [CC BY 4.0](LICENSE) 许可。未来发布的代码将另行说明许可。
+The text and diagrams in this preview are licensed under [CC BY 4.0](LICENSE). Future code releases will specify their own licenses.

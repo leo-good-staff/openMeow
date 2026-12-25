@@ -5,7 +5,7 @@
 <path d="M-17 -2 L-16 -17 L-6 -10 Q0 -12 6 -10 L16 -17 L17 -2 Q22 16 0 16 Q-22 16 -17 -2 Z M-8 0 v2 M8 0 v2 M-3 6 Q0 10 3 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(66 45) scale(0.83)"/>
 <text x="102" y="54" font-size="27" font-weight="700" fill="#132C42" text-anchor="start">openMeow</text>
 <path d="M260 31 L260 58" fill="none" stroke="#CFDCE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="283" y="53" font-size="20" font-weight="700" fill="#006C60" text-anchor="start">LEARNING  /  双环学习</text>
+<text x="260" dx="23" y="53" font-size="20" font-weight="700" fill="#006C60" text-anchor="start">LEARNING  /  双环学习</text>
 <text x="1363" y="53" font-size="20" font-weight="700" fill="#39536A" text-anchor="start">02  /  03</text>
 <rect x="1448" y="40" width="30" height="8" rx="4" fill="#006C60" stroke="none" stroke-width="1.6"/>
 <rect x="1485" y="40" width="30" height="8" rx="4" fill="#006C60" stroke="none" stroke-width="1.6"/>
@@ -49,7 +49,7 @@
 <path d="M614.0 258.35 L614.0 281.65" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M619.0 249.9 L619.0 290.1" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M624.0 255.61 L624.0 284.39" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M629.0 256.12 L629.0 283.88" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M629 256.12 v27.76" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M634.0 242.81 L634.0 297.19" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M639.0 248.84 L639.0 291.16" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M644.0 260.68 L644.0 279.32" fill="none" stroke="#006C60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />

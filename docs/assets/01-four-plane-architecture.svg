@@ -5,7 +5,7 @@
 <path d="M-17 -2 L-16 -17 L-6 -10 Q0 -12 6 -10 L16 -17 L17 -2 Q22 16 0 16 Q-22 16 -17 -2 Z M-8 0 v2 M8 0 v2 M-3 6 Q0 10 3 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(66 45) scale(0.83)"/>
 <text x="102" y="54" font-size="27" font-weight="700" fill="#132C42" text-anchor="start">openMeow</text>
 <path d="M260 31 L260 58" fill="none" stroke="#CFDCE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<text x="283" y="53" font-size="20" font-weight="700" fill="#006C60" text-anchor="start">SYSTEM  /  系统总览</text>
+<text x="260" dx="23" y="53" font-size="20" font-weight="700" fill="#006C60" text-anchor="start">SYSTEM  /  系统总览</text>
 <text x="1363" y="53" font-size="20" font-weight="700" fill="#39536A" text-anchor="start">01  /  03</text>
 <rect x="1448" y="40" width="30" height="8" rx="4" fill="#006C60" stroke="none" stroke-width="1.6"/>
 <rect x="1485" y="40" width="30" height="8" rx="4" fill="#CFDCE5" stroke="none" stroke-width="1.6"/>

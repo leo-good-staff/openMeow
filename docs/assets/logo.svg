@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-24 -24 48 48" role="img" aria-labelledby="title">
+  <title id="title">openMeow</title>
+  <circle r="23" fill="#006C60" stroke="#86E6CA" stroke-width="1"/>
+  <path d="M-17 -2 L-16 -17 L-6 -10 Q0 -12 6 -10 L16 -17 L17 -2 Q22 16 0 16 Q-22 16 -17 -2 Z M-8 0 v2 M8 0 v2 M-3 6 Q0 10 3 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="scale(0.83)"/>
+</svg>
