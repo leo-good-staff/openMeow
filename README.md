@@ -61,34 +61,15 @@ Without the vest, a room sensor can mask people locally. The upload console also
 
 Bus A assembles tracks using seven states. The initial wait starts when the call ends. The late-upload deadline is measured from the end of the 60-second observation window.
 
-```mermaid
-stateDiagram-v2
-    state "Waiting for tracks" as AWAITING_TRACKS
-    state "Complete first revision" as READY_REV1
-    state "Partial first revision" as DEGRADED_REV1
-    state "Checking late data" as VALIDATING_LATE
-    state "New revision appended" as MERGED_REV_N
-    state "Quarantined" as QUARANTINED
-    state "Sealed" as SEALED_FINAL
-    [*] --> AWAITING_TRACKS
-    AWAITING_TRACKS --> READY_REV1 : All tracks within 5 s
-    AWAITING_TRACKS --> DEGRADED_REV1 : Timeout or no vest
-    READY_REV1 --> VALIDATING_LATE : New chunk
-    DEGRADED_REV1 --> VALIDATING_LATE : New chunk
-    VALIDATING_LATE --> MERGED_REV_N : Valid, notify judge
-    MERGED_REV_N --> VALIDATING_LATE : Another chunk
-    VALIDATING_LATE --> QUARANTINED : Digest mismatch or unclear source
-    QUARANTINED --> MERGED_REV_N : Manual resolution
-    READY_REV1 --> SEALED_FINAL : After 24 h
-    DEGRADED_REV1 --> SEALED_FINAL : After 24 h
-    MERGED_REV_N --> SEALED_FINAL : After 24 h
-```
+![Bus A checks late uploads for up to 24 hours. Valid chunks add a revision, disputed chunks go to review, and the first prediction stays intact.](docs/assets/en/03-late-merge-state-machine.png)
+
+<p align="center"><a href="docs/assets/en/03-late-merge-state-machine.svg">Open full-size vector diagram (SVG)</a></p>
 
 Uploading the same chunk with the same digest leaves both state and revision unchanged. Chunks from uncalibrated clocks go into quarantine. Multiple uploads can arrive up to and including the 24-hour deadline. After that, the episode is sealed. New evidence triggers an independent review and leaves the original prediction intact.
 
 ## 02 Data loop, time-lock and eviction
 
-![openMeow core data loop whiteboard covering the three-role physical time-lock at t_offset, dual-loop learning (fast P1 per-cat teaching and bi-weekly P2 encoder upgrades), and four-tier two-phase tombstone eviction.](docs/assets/en/02-data-loop-and-timelock.png)
+![openMeow core data loop whiteboard covering the three-role physical time-lock at t_offset, dual-loop learning (per-cat feedback and bi-weekly shared training), and four-tier two-phase tombstone eviction.](docs/assets/en/02-data-loop-and-timelock.png)
 
 <p align="center"><a href="docs/assets/en/02-data-loop-and-timelock.svg">Open full-size vector diagram (SVG)</a></p>
 
@@ -129,7 +110,7 @@ The plan is to train across cats every two weeks. Before switching versions, the
 
 If all three pass, a single database transaction, `flip()`, switches the active version. The previous version stays available for **14 days** for rollback. The database switch is atomic, but reloading the model can still interrupt service.
 
-On the same compute node, **P0 real-time inference** takes priority over **P1 individual feedback**, followed by **P2 shared training**. Jobs within a priority level run in arrival order. Lower-priority jobs yield between batches.
+On the same compute node, **real-time inference** takes priority over **per-cat feedback**, followed by **bi-weekly shared training**. Jobs within a priority level run in arrival order. Lower-priority jobs yield between batches.
 
 ### Four-tier eviction
 

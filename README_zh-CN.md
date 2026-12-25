@@ -59,34 +59,15 @@
 
 下面是 Bus A 的七状态拼合流程。首次等待从信号结束时算起，补传截止时间从后续 60 秒观察窗结束时算起。
 
-```mermaid
-stateDiagram-v2
-    state "等待各轨" as AWAITING_TRACKS
-    state "首版齐轨" as READY_REV1
-    state "首版降级" as DEGRADED_REV1
-    state "校验补传" as VALIDATING_LATE
-    state "已追加新版" as MERGED_REV_N
-    state "隔离待核" as QUARANTINED
-    state "最终封口" as SEALED_FINAL
-    [*] --> AWAITING_TRACKS
-    AWAITING_TRACKS --> READY_REV1 : 5 秒内齐轨
-    AWAITING_TRACKS --> DEGRADED_REV1 : 超时或无穿戴
-    READY_REV1 --> VALIDATING_LATE : 收到新块
-    DEGRADED_REV1 --> VALIDATING_LATE : 收到新块
-    VALIDATING_LATE --> MERGED_REV_N : 通过并通知裁判
-    MERGED_REV_N --> VALIDATING_LATE : 再次补传
-    VALIDATING_LATE --> QUARANTINED : 摘要冲突或归属不清
-    QUARANTINED --> MERGED_REV_N : 人工消歧
-    READY_REV1 --> SEALED_FINAL : 超过 24 小时
-    DEGRADED_REV1 --> SEALED_FINAL : 超过 24 小时
-    MERGED_REV_N --> SEALED_FINAL : 超过 24 小时
-```
+![Bus A 七状态拼合流程。24 小时内补传的数据块通过校验后追加新版，异常块隔离待核，首次判定永久保留。](docs/assets/03-late-merge-state-machine.png)
+
+<p align="center"><a href="docs/assets/03-late-merge-state-machine.svg">放大查看补传拼合状态图（SVG）</a></p>
 
 同一数据块、同一摘要重复上传时，状态和版本号都不变。时钟未经校准的块也要隔离。观察窗结束后 24 小时内（含截止时刻）可多次补传，超时即封口。新证据只触发独立复核，首次判定始终可追溯。
 
 ## 02　数据闭环、时间锁与四级清退
 
-![openMeow 核心数据闭环手绘白板图：三角色物理时间锁（t_offset）、P1 单猫示教与 P2 双周群训双环进化、四级两阶段墓碑清退](docs/assets/02-data-loop-and-timelock.png)
+![openMeow 核心数据闭环手绘白板图：三角色物理时间锁（t_offset）、单猫示教与双周群训的双环学习、四级两阶段墓碑清退](docs/assets/02-data-loop-and-timelock.png)
 
 <p align="center"><a href="docs/assets/02-data-loop-and-timelock.svg">放大查看核心数据闭环矢量图（SVG）</a></p>
 
@@ -125,7 +106,7 @@ stateDiagram-v2
 
 计划每两周进行一次群训。切换编码器前，先用新版编码器重新处理这些黄金锚点，在旧索引旁建出一套影子索引。留出一只猫看跨猫泛化，用后续日期看跨天表现，再检查老猫已有意图是否混淆。三项通过后，数据库用一次 `flip()` 事务切换活动版本，旧版保留 **14 天**供回滚。数据库切换的原子性不能保证模型重载期间服务零中断。
 
-同一计算节点上，**P0 实时感知 > P1 单猫示教 > P2 群训**。同级先进先出，低优先级任务在批次边界让行。
+同一计算节点上，**实时听声 > 单猫示教 > 双周群训**。同级先进先出，低优先级任务在批次边界让行。
 
 ### 保留什么，什么时候删除
 
