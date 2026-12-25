@@ -19,15 +19,18 @@
 
 <p align="center">
   <a href="#01-architecture">Architecture</a> ·
-  <a href="#02-dual-loop-learning">Dual-Loop Learning</a> ·
-  <a href="#03-time-lock-and-expression">Time-Lock &amp; Expression</a> ·
+  <a href="#02-data-loop-time-lock-and-eviction">Data Loop</a> ·
   <a href="#module-layering">Modules</a> ·
   <a href="#current-progress-and-roadmap">Roadmap</a>
 </p>
 
 **What did that meow mean?** openMeow puts a cat’s voice, movement and surroundings on one timeline. You can replay the sound, question the interpretation and teach the system what that call means for your cat.
 
-> **Architecture preview** · This repository contains the design and high-resolution diagrams. We plan to release the code in stages. There’s no installable package yet.
+![openMeow system architecture whiteboard showing four planes, two orthogonal buses (Bus A and Bus B), and the home dual-node topology (Home Server and Local GPU Node).](docs/assets/en/01-system-architecture.png)
+
+<p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open full-size vector diagram (SVG)</a></p>
+
+> **Architecture preview** · This repository contains the design and hand-drawn Excalidraw architecture diagrams. We plan to release the code in stages. There’s no installable package yet.
 
 - **Silent vest** — The wearable only records. It has no speaker or vibration motor.
 - **Four planes, two buses** — Sensors and client apps can change independently.
@@ -39,10 +42,6 @@
 ## 01 Architecture
 
 A cat meows by the food bowl. Is it hungry, or does it want you to follow it? If the system sees the cat eat before it predicts “I’m hungry,” there’s no way to tell how much it learned from the meow. openMeow stores **the initial prediction** and **the later outcome** separately.
-
-![Capture devices send evidence over Bus A. The recognition and learning planes exchange evidence. Bus B delivers decisions to clients and carries feedback back to the system.](docs/assets/en/01-four-plane-architecture.png)
-
-[View the four-plane architecture in detail (SVG)](docs/assets/en/01-four-plane-architecture.svg)
 
 ### Why mount the sensors on the back?
 
@@ -87,11 +86,32 @@ stateDiagram-v2
 
 Uploading the same chunk with the same digest leaves both state and revision unchanged. Chunks from uncalibrated clocks go into quarantine. Multiple uploads can arrive up to and including the 24-hour deadline. After that, the episode is sealed. New evidence triggers an independent review and leaves the original prediction intact.
 
-## 02 Dual-loop learning
+## 02 Data loop, time-lock and eviction
 
-![Real-time inference and individual feedback take priority over shared training. Short reference clips let the system rebuild each cat’s index. Four retention policies limit storage.](docs/assets/en/02-dual-loop-and-eviction.png)
+![openMeow core data loop whiteboard covering the three-role physical time-lock at t_offset, dual-loop learning (fast P1 per-cat teaching and bi-weekly P2 encoder upgrades), and four-tier two-phase tombstone eviction.](docs/assets/en/02-data-loop-and-timelock.png)
 
-[View the two learning loops and eviction policies in detail (SVG)](docs/assets/en/02-dual-loop-and-eviction.svg)
+<p align="center"><a href="docs/assets/en/02-data-loop-and-timelock.svg">Open full-size vector diagram (SVG)</a></p>
+
+### How three roles enforce the time-lock
+
+The agents can run in a declarative runtime or use native tool calling. Both paths enforce the same database role-based access control (RBAC) and tool permissions.
+
+1. **Real-time interpreter.** A database security-barrier view hides everything after `t_offset`, the instant the call ends. The interpreter can only use `decide()` to record the first prediction. That record is immutable.
+2. **Outcome judge.** In a separate session, the judge checks the next 60 seconds or the owner’s feedback. Only the judge can update S3 from verified outcomes. If late evidence changes the conclusion, a revision links back to the original. When clocks are poorly aligned, the judge records the review without updating S3.
+3. **Memory curator.** It takes verified observations from at least three independent sessions to add a learned habit to S4. Owner-defined house rules stay separate and can’t override present evidence. The curator also handles eviction and requests to forget a dialect.
+
+### Four ways to answer at the food bowl
+
+Every interpretation includes **three seconds of original audio**. Listen before you decide whether to correct it.
+
+| Response | What the evidence supports |
+| --- | --- |
+| `CONFIRMED` | “I’m hungry.” The call matches a familiar prototype, and movement and context agree. |
+| `CANDIDATES` | “Feed me” and “Follow me” are both plausible. The owner can pick one. |
+| `CONFLICT` | “I hear purring, but the cat is backing away from the bowl.” Report both observations and pause learning. The system makes no medical diagnosis. |
+| `ABSTAIN` | “I’m not sure yet.” The owner can teach the meaning now. Confirmed playback from another device is excluded from training. |
+
+In a cat’s profile, you can **change a meaning and keep the example** or correct individual memories. Confirming a request to forget a custom dialect removes its prototypes, updates related habits and queues eligible audio for deletion. Deleting local records can’t undo training the shared model has already completed.
 
 ### One shared encoder, a vector library for each cat
 
@@ -123,33 +143,6 @@ On the same compute node, **P0 real-time inference** takes priority over **P1 in
 **Expiry starts a check.** The episode must have ended or been sealed. The sample must have been used for training or closely match another example of the same intent. Anchors, favorites, items under observation and tracks in active jobs are protected. A database transaction records the pending deletion as a tombstone and clears the track’s file address. A worker then deletes the file and can safely retry after an interruption.
 
 **Where does 96.8% come from?** Assume 40 episodes per cat per day, each lasting 80 seconds and taking 26.192 MB. Keeping everything for a year takes about 382.4 GB. Rolling storage uses about 12.37 GB plus 0.04 GB for anchors, or **12.41 GB per cat** at steady state. The estimated saving is `1 − 12.41 ÷ 382.4 ≈ 96.8%`. Actual usage depends on activity, favorites and custom dialects.
-
-## 03 Time-lock and expression
-
-![The interpreter commits a prediction when the call ends. A judge checks later evidence, and a curator learns habits across sessions. Four response modes show what the evidence supports.](docs/assets/en/03-three-role-timelock-expression.png)
-
-[View the time-lock and four response modes in detail (SVG)](docs/assets/en/03-three-role-timelock-expression.svg)
-
-### How three roles enforce the time-lock
-
-The agents can run in a declarative runtime or use native tool calling. Both paths enforce the same database role-based access control (RBAC) and tool permissions.
-
-1. **Real-time interpreter.** A database security-barrier view hides everything after `t_offset`, the instant the call ends. The interpreter can only use `decide()` to record the first prediction. That record is immutable.
-2. **Outcome judge.** In a separate session, the judge checks the next 60 seconds or the owner’s feedback. Only the judge can update S3 from verified outcomes. If late evidence changes the conclusion, a revision links back to the original. When clocks are poorly aligned, the judge records the review without updating S3.
-3. **Memory curator.** It takes verified observations from at least three independent sessions to add a learned habit to S4. Owner-defined house rules stay separate and can’t override present evidence. The curator also handles eviction and requests to forget a dialect.
-
-### Four ways to answer at the food bowl
-
-Every interpretation includes **three seconds of original audio**. Listen before you decide whether to correct it.
-
-| Response | What the evidence supports |
-| --- | --- |
-| `CONFIRMED` | “I’m hungry.” The call matches a familiar prototype, and movement and context agree. |
-| `CANDIDATES` | “Feed me” and “Follow me” are both plausible. The owner can pick one. |
-| `CONFLICT` | “I hear purring, but the cat is backing away from the bowl.” Report both observations and pause learning. The system makes no medical diagnosis. |
-| `ABSTAIN` | “I’m not sure yet.” The owner can teach the meaning now. Confirmed playback from another device is excluded from training. |
-
-In a cat’s profile, you can **change a meaning and keep the example** or correct individual memories. Confirming a request to forget a custom dialect removes its prototypes, updates related habits and queues eligible audio for deletion. Deleting local records can’t undo training the shared model has already completed.
 
 ## Module layering
 
