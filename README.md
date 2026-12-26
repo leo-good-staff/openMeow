@@ -8,7 +8,7 @@
 
 <h1 align="center">openMeow</h1>
 
-<p align="center">Learn each cat’s personal dialect locally from calls, posture and what happens next.</p>
+<p align="center">Translate what your cat is trying to say—locally at home, from calls, posture and what happens next.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-v1.1_Prototype_Verified-006C60?style=flat-square&amp;labelColor=132C42" alt="Status: v1.1 Prototype Verified">
@@ -27,7 +27,7 @@
 
 The same “meow” rarely means the same thing across different cats—or even from the same cat at different moments. Feeding an isolated audio clip into a fixed classifier cannot tell whether a cat is asking for food, play or an open door, nor can it verify whether the guess matched what the cat actually did afterward.
 
-**openMeow is a local-first system that learns each cat’s individual dialect at home.** Instead of relying on a hardcoded “universal cat dictionary,” it aligns vocalizations, body motion and room context on a single causal timeline, building a per-cat acoustic prototype library and habit profile. Every interpretation comes with a **3-second original audio capsule** so the owner can replay the sound, question the guess and correct it on the spot.
+**openMeow is a local-first cat intent translation system that adapts to each individual cat.** Instead of relying on a hardcoded “universal cat dictionary,” it puts vocalizations, body motion and room context on one causal timeline to build a personal call library and habit profile for each cat. Every interpretation includes a **3-second original audio clip** so you can replay the sound, question the guess and correct it on the spot.
 
 ![openMeow system architecture whiteboard showing four planes, two orthogonal buses (Bus A and Bus B), and the home dual-node topology (Home Server and Local GPU Node).](docs/assets/en/01-system-architecture.png)
 
@@ -114,7 +114,7 @@ Every interpretation card pairs its message with a **3-second original audio cap
 | --- | --- |
 | `CONFIRMED` | “I’m hungry.” The call falls inside a known prototype for this cat, and posture and context agree. |
 | `CANDIDATES` | “Feed me” and “Follow me” score closely; both are shown so the owner can tap one. |
-| `CONFLICT` | “Purring detected, yet the cat is backing away from the bowl.” State both facts, pause learning and avoid medical claims. |
+| `CONFLICT` | “Purring detected, yet the cat is backing away from the bowl.” State both facts, pause dialect updates and avoid medical claims. |
 | `ABSTAIN` | “Not sure what this call means yet.” The owner can teach it inline; confirmed device playback is excluded from training. |
 
 From a cat’s profile page, owners can **relabel a dialect meaning while keeping its collected audio examples**, or trigger a one-click forget on any custom dialect (removing its prototypes, updating linked habits and queuing its audio for tombstone cleanup; local deletion cannot unwind prior offline training of the shared backbone).
