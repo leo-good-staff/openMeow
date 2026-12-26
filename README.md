@@ -11,7 +11,7 @@
 <p align="center">Learn what each cat’s meow might mean from sound, movement and context.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Architecture_Preview-006C60?style=flat-square&amp;labelColor=132C42" alt="Status: Architecture Preview">
+  <img src="https://img.shields.io/badge/Status-v1.1_Prototype_Verified-006C60?style=flat-square&amp;labelColor=132C42" alt="Status: v1.1 Prototype Verified">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
   <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
@@ -30,7 +30,7 @@
 
 <p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open full-size vector diagram (SVG)</a></p>
 
-> **Architecture preview** · This repository contains the design and hand-drawn Excalidraw architecture diagrams. We plan to release the code in stages. There’s no installable package yet.
+> **v1.1 prototype, verified** · The core services and the two-node multimodal loop pass **696** automated tests against a real database in the prototype environment. This public repository publishes the continuously updated architecture notes, benchmark results and hand-drawn Excalidraw diagrams only (no source code or installable packages).
 
 - **Silent vest** — The wearable only records. It has no speaker or vibration motor.
 - **Four planes, two buses** — Sensors and client apps can change independently.
@@ -51,11 +51,26 @@ An outward-facing microphone captures calls. A second microphone against the bac
 
 Without the vest, a room sensor can mask people locally. The upload console also accepts WAV or FLAC recordings with optional snapshots. The system marks missing tracks explicitly and caps confidence at **0.85** when the cat isn’t wearing the vest.
 
+### Without the vest: four capture layers, one pipeline (in development)
+
+Cats spend more time without the vest than with it. The v1.1 design turns room cameras and phones into capture devices through four layers: declarative camera profiles, source-agnostic normalization and slicing, standalone privacy masking for single frames, and one shared upload exit. The specification is frozen and implementation is underway.
+
+- **Camera profiles.** Common home camera brands get read-only RTSP connection profiles. Credentials stay in the local keychain.
+- **Normalization and slicing.** The pipeline checks the original audio track first. A sample rate below 16 kHz raises a telephone-quality warning, because thin calls may lose their high frequencies. Video is cut into one-second independently decodable groups of pictures (GOP) and kept in a 30-second ring buffer.
+- **Privacy masking.** People are masked locally, or the owner draws a box to keep only the cat. The pipeline then strips every EXIF, GPS and text block and hashes the pixels.
+- **One exit.** Approved audio and frames are packed into a standard `RawEpisodeEnvelope`. Device addresses, brands and original sample rates never enter the envelope, so downstream interpretation needs no special cases for any device.
+
 ### What travels over the two buses?
 
 **Bus A** packages an episode in a `RawEpisodeEnvelope`. The window starts 20 seconds before the call, includes the call itself and extends 60 seconds beyond it. The vest can buffer recordings offline. On upload, two synchronization points help estimate offset and drift in the real-time clock (RTC). The interpreter can only read evidence available at prediction time.
 
 **Bus B** delivers the first prediction and any revisions as `IntentDecisionEvent` messages. Clients return confirmations or corrections through `FeedbackPort`. Chat, profiles and desktop devices share the same decision. Each client chooses how to display it and where to play audio.
+
+### Nine call types and thirteen visual slots
+
+One clip often holds more than one kind of sound. Purring, trills, short meows, thin squeaks, long yowls, teeth chattering at birds, hisses, growls and shrieks can overlap. v1.1 therefore uses a multi-label probe head to mark these nine call types instead of forcing each clip into a single class. Audio played by a device and non-cat noise are flagged separately. A bird at the window is only a nearby visual anchor. It is not evidence that the cat is chattering.
+
+Vision is optional. A keyframe goes any further only after the owner confirms that it is masked, its capture time is no later than `t_offset` (clock error included), all privacy metadata has been stripped and the pixel hash matches. Tool `T1.3` then runs five checks before a separate vision channel sends the frame out. The vision model can only answer **13 objective slots**: how many cats are visible, the lighting, whether the target cat is visible, its location, its height, nearby anchors, its action, its overall posture, and the state of its ears, tail, eyelids, mouth and fur. Image bytes, paths and URLs never appear in text prompts sent to the language model. For frames that are unconfirmed, unmasked or outside the time-lock, the number of requests sent to an external vision model is exactly **0**, and the system falls back to audio alone.
 
 ### What if the vest uploads late?
 
@@ -102,6 +117,16 @@ Suppose you confirm that the call meant “Take me to my bowl.” That example g
 
 The only neural network specific to each cat is a **20 KB** one-dimensional convolutional network (1D CNN) for spinal motion. When the vest goes back on, weight space programming (WSP) recalibrates just the rotation matrix in the first layer. Before updating either the motion model or the acoustic prototypes, the system replays past examples. If recall for any existing intent drops by more than **2.0%**, it keeps the previous version.
 
+### Try to disprove first, then fine-tune
+
+Every model change in v1.1 starts with an experiment that could prove it wrong. Three results from the offline experiments are below. They use public datasets and ran on a local graphics processing unit (GPU).
+
+- **The frozen acoustic encoder does learn.** On 2,717 public cat and confusable clips, split so that clips from the same source stay on one side (327 clips form the official held-out test set), a linear probe over the valid time blocks of a frozen `ESP-AVES2` reached a macro F1 of **0.5653**. The strongest shortcut, 64-dimensional spectral statistics, scored **0.3740**. The gap is **0.1913**, with a cluster-bootstrap 95% confidence interval of `[+0.1261, +0.2560]`. The public labels are weak and single-label, though. On the held-out set, precision and recall for purrs reached only **81.4% / 76.1%**, below the release gate of `>= 95%` precision and `>= 80%` recall. The nine-class probe head therefore stays off by default online, and a call type that has not passed the gate is left empty rather than guessed.
+- **General-purpose denoising erases purrs.** An open-source bioacoustic denoiser, at its default mix of `0.1`, cut real cat purrs in the `20–55 Hz` band by about **13.2 dB**. Only 251 of 774 purr clips kept an envelope correlation of at least `0.90`. Keeping a bypass of the original low-frequency spectrum restored all **774 / 774**. The live pipeline therefore keeps its existing Wiener denoiser instead of the neural model.
+- **An end-to-end omni model did not pass.** We audited an open-source 9B omni-modal model with `249 × 7` per-track permutations. On a forced choice among four answers, the model was right on **55.0%** of the items when given the real cat sound. That is not significantly different from silence or white noise, and far below the **85.5%** scored by a word-frequency prior that never sees the media.
+
+These results point to the same choice: keep the frozen acoustic encoder, per-cat vector prototypes and 13 objective visual slots. We will not fine-tune an end-to-end large model until a synchronized blind test in real homes passes.
+
 ### Updating the shared model every two weeks
 
 An encoder upgrade can move the same sound to a different point in vector space. Old vectors alone can’t reliably reconstruct a dialect. The raw media tier, **S1**, therefore keeps up to **25 clean clips of 3–5 seconds per intent per cat**. These anchors include typical calls, borderline cases and examples the owner taught. For 16 intents, they take an estimated **40 MB per cat**, plus space for custom dialects.
@@ -127,37 +152,40 @@ On the same compute node, **real-time inference** takes priority over **per-cat 
 
 ## Module layering
 
-An always-on home node handles ingestion, the database and media. A local GPU node runs compute jobs. Seven Python packages communicate through data contracts and tool interfaces.
+An always-on home node handles ingestion, the database and media. A local GPU node runs compute jobs. Eight Python packages communicate through data contracts and tool interfaces.
 
 | Package | Responsibility |
 | --- | --- |
 | `contracts` | Defines messages for both buses, feedback types and lifecycles without accessing external storage. |
-| `ingest` | Handles uploads, aligns clocks, assembles late data and marks missing tracks. |
+| `ingest` | Handles uploads, aligns clocks, assembles late data and marks missing tracks. Room audio and masked keyframes captured without the vest are packed here as well. |
 | `storage` | Manages media, database permissions, vector prototypes, profile versions and tombstone cleanup. |
 | `queue_worker` | Schedules inference, individual feedback and shared training at three priority levels. |
 | `tools` | Exposes 11 domain tools across L1 perception, L2 retrieval, L3 writes and L4 model evolution. |
 | `agents` | Adapts the runtime, separates role sessions and enforces the four response modes. |
 | `api_web` | Connects uploads, chat, evidence playback, feedback and profile editing. |
+| `eval` | Groups clips that share a source, runs zero-leak evaluations across households, cats and sessions, and computes confidence intervals from 10,000 cluster bootstrap resamples. |
 
 ## Current progress and roadmap
 
 ### What works in the prototype
 
-- **Shared audio encoder.** On a local GPU, the open-source ESP-AVES2 bioacoustics model takes about **100 ms** to extract an embedding after warm-up. With synthetic fabric noise, the recovered **20–55 Hz** purr signal had a correlation **above 0.97** with the clean reference.
+- **Shared audio encoder.** On a local GPU, the open-source ESP-AVES2 bioacoustics model takes about **100 ms** to extract an embedding after warm-up. With synthetic fabric noise, the recovered **20–55 Hz** purr signal had a correlation **above 0.97** with the clean reference. A new purr modulation check stops pure tones and white noise from being read as purrs. A versioned probe head for nine call types is in place and stays off by default until its gate passes.
+- **Two nodes, three roles, isolated vision.** An always-on home node and a local GPU node run the three roles between them, and a real online vision model is connected. When the owner confirms that a frame is masked, the system strips metadata such as EXIF and sends the frame through a separate vision channel to extract 13 objective slots. Unconfirmed frames are never sent to an external vision model. Audio played by a device and non-cat noise are blocked: they do not enter dialect prototypes or shared training. The automated suite uses a fixed vision stand-in. The real model has been checked on a small number of live cases, and its latency and cost have not been measured systematically.
 - **Editable per-cat memory.** Owners can teach, relabel and forget calls. Updates replay old examples and limit the recall drop for each existing intent to **2.0%**. The prototype also implements all four eviction tiers.
 - **Web experience.** Upload a recording, read the interpretation, replay three seconds of audio, then edit or forget the meaning in the cat’s profile.
+- **Automated tests.** Against a real PostgreSQL 17.11 database, **659** service tests and **37** deployment runtime tests pass with **0** skipped. The browser tests cover both a phone and a desktop viewport.
 
-### Open-source roadmap
+### Roadmap
 
-- [x] Design the four planes and two buses, and prototype acoustic memory and eviction.
-- [x] Run the shared 90M encoder and verify low-frequency purr preservation.
-- [ ] **Multi-cat households.** Evaluate generalization on natural calls and check predictions against the next 60 seconds of behavior.
-- [ ] **Multimodal responses.** Connect hosted and local models, refine how the three roles communicate and measure running costs.
-- [ ] **Code releases.** Publish documentation, interface examples and runnable services in stages.
-- [ ] **Hardware.** Prototype the under-28 g Snap-Pod vest module and firmware, a room camera with local privacy masking and a separate desktop companion.
+- [x] Design the four planes and two buses (`v1.1`), and prototype acoustic memory and four-tier tombstone eviction
+- [x] Run the shared 90M encoder with the purr modulation check and the nine-class probe runtime
+- [x] Fuse 13 objective visual slots in the three-role loop and build the zero-leak evaluator
+- [ ] **Easy home capture and masked camera input (in development).** Record on a phone or in the browser, upload raw video, mask by drawing a box, label by swiping dual-blind cards, and connect common RTSP camera brands
+- [ ] **Blind test in real multi-cat homes.** Check the nine-call-type gates, generalization across cats and the `+60s` outcome on natural calls
+- [ ] **Hardware.** Prototype the under-28 g Snap-Pod vest module and firmware, and a separate desktop companion.
 
-The project is still at the architecture and prototype stage. Performance in real multi-cat homes and the physical vest design remain open questions.
+The project is at the `v1.1` prototype-verification stage. Accuracy in real multi-cat homes and the physical vest prototype are still in progress.
 
 ## License
 
-The text and diagrams in this preview are licensed under [CC BY 4.0](LICENSE). Future code releases will specify their own licenses.
+The text and architecture diagrams in this repository are licensed under [CC BY 4.0](LICENSE).
