@@ -11,7 +11,7 @@
 <p align="center">Understand what your cat is actually trying to say—a multimodal cat intent translation system built around each cat’s personal dialect.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-v1.1-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.1">
+  <img src="https://img.shields.io/badge/Architecture-v1.2-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
   <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
@@ -151,7 +151,7 @@ Two-phase tombstone cleanup records deletions transactionally before unlinking f
 
 Two questions come up naturally when designing a cat translator today: **“Why not plug in an off-the-shelf AI denoiser?”** and **“Why not just fine-tune an end-to-end omni-modal LLM to listen to cats?”**
 
-Before locking in v1.1, we tested every modeling assumption on real GPUs with experiments designed to disprove shortcuts:
+Before locking in the architecture, we tested every modeling assumption on real GPUs with experiments designed to disprove shortcuts:
 
 - **A specialized bioacoustic backbone captures real feline vocal structure—and stays gated where public labels fall short.** Across **2,717** source-isolated public cat and confusable clips (including 327 official held-out test clips), a valid-block probe on frozen `ESP-AVES2` achieved **0.5653** macro-F1, outperforming the strongest 64-feature spectral baseline (**0.3740**) by **+0.1913**. Because public datasets rely on coarse single-label tags, held-out purr precision and recall (**81.4% / 76.1%**) fell short of our live release bar (`>= 95%` precision, `>= 80%` recall)—so fine call-type flags remain gated off until dual-blind real-cat gold labels clear the threshold.
 - **Generic bioacoustic neural denoisers erase cat purrs.** Running an open-source bioacoustic neural denoiser at its default mix across **774** real purr recordings wiped out **13.2 dB** in the `20–55 Hz` purr band, stripping clear purr rhythm envelopes from more than two-thirds of the clips unless bypassed with raw low-frequency complex spectra. That finding drove our custom purr-preserving denoiser and dual-half-window rhythm check—keeping real purrs intact while stopping `500 Hz` appliance beeps or white noise from ever being misread as purring.
@@ -166,6 +166,7 @@ Before locking in v1.1, we tested every modeling assumption on real GPUs with ex
 - **90M bioacoustic perception & anti-hallucination guardrails** — `ESP-AVES2` extracts voiceprints in ~**100 ms** while preserving `20–55 Hz` purr envelopes at **> 0.97** correlation under fabric friction, with carrier and modulation checks eliminating false purr triggers on beeps and background noise.
 - **Three-role time-lock & 13-cue privacy vision** — Live translation, async outcome judging and long-term habit curation run end-to-end with live vision understanding; confirmed masked frames extract 13 objective posture cues after metadata stripping, unmasked frames make zero outbound calls, and speaker playback is excluded from training.
 - **Teachable, editable, forgettable individual memory** — One-tap inline teaching, audio-preserving meaning edits, one-click dialect forgetting, `≤ 2.0%` historical-recall protection, and four-tier storage compaction are all operational.
+- **Zero-threshold capture & dual-blind dataset co-creation** — Browser hold-to-record, one-swipe cat box-masking on phone videos, read-only RTSP household camera profiles (with `< 16 kHz` narrowband audio alerts and 30-second closed-GOP ring slicing), and blind-listen-first swipe cards exporting zero-leakage gold vocal bundles all run end-to-end.
 - **Interactive web experience** — Responsive chat timeline, 3-second original audio playback, and individual cat profiles work end-to-end across mobile and desktop screens.
 
 ### Roadmap
@@ -173,7 +174,7 @@ Before locking in v1.1, we tested every modeling assumption on real GPUs with ex
 - [x] Decoupled multimodal core architecture, personal voiceprint dialect store and four-tier storage compaction
 - [x] 90M `ESP-AVES2` auditory backbone, purr-preserving anti-hallucination checks and 9-class multi-label call probe engine
 - [x] Three-role physical time-lock, 13-cue privacy-first visual fusion and zero-leakage grouped evaluation framework
-- [ ] **Zero-threshold capture & multi-brand camera onboarding** — Browser hold-to-record, one-swipe cat box-masking on phone videos, plug-and-play household RTSP camera profiles, and dual-blind swipe cards for gold-standard vocal datasets
+- [x] **Zero-threshold capture & multi-brand camera onboarding** — Browser hold-to-record, one-swipe cat box-masking on phone videos, plug-and-play household RTSP camera profiles, and dual-blind swipe cards for gold-standard vocal datasets
 - [ ] **Multi-cat blind trials** — Unlock high-precision 9-class call badges and validate cross-cat generalization plus `+60s` behavioral outcome agreement on natural recordings
 - [ ] **Lightweight wearable & off-body companion hardware** — Under-28 g spinal **Snap-Pod** vest prototype and a cat-ear-safe desktop voice companion
 

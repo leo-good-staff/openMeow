@@ -11,7 +11,7 @@
 <p align="center">听懂每只猫自己的专属表达——结合叫声、姿态与前后现场的多模态猫咪意图翻译系统。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-v1.1-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.1">
+  <img src="https://img.shields.io/badge/Architecture-v1.2-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.2">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
   <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
@@ -166,6 +166,7 @@ openMeow 的每一项核心技术选型，都先在真实 GPU 上跑过“先证
 - **90M 生物声学感知与防幻觉护栏**：`ESP-AVES2` 声学底座推理耗时约 **100 ms**，织物摩擦干扰下 `20–55 Hz` 呼噜包络保真相关性 **> 0.97**；低频载波与双半窗调幅校验已彻底根除纯音、白噪误报呼噜的现象。
 - **三角色时间锁与 13 槽隐私视觉融合**：实时解译、异步结果裁判与长期记忆策展全链路跑通并接入在线视觉理解；已确认脱敏帧自动剥离元数据提取 13 项客观姿态特征，未脱敏画面零外发，外放假猫叫与环境杂音自动拦截不入词典。
 - **可调教、可改义、可忘却的个体记忆**：支持对话内一键示教建词、保留原声样本修改释义、一键忘却自定义方言，以及旧词掉点 `≤ 2.0%` 自动回放保护与四级自动存储瘦身。
+- **零门槛采集与双盲词条共创**：网页按住即录、手机原视频一键圈猫脱敏、主流家用摄像头只读 RTSP 画像接入（含 `< 16 kHz` 窄带音质自动提醒与 30 秒闭合画面组环形锁段），以及“先盲听锁声型、再核对事后画面”的双盲刷卡与零泄漏金标包导出已全链路打通。
 - **交互体验闭环**：单页聊天时间线、3 秒原声切片点播、猫咪专属档案与手机/桌面响应式界面已完整跑通。
 
 ### 演进路线图
@@ -173,7 +174,7 @@ openMeow 的每一项核心技术选型，都先在真实 GPU 上跑过“先证
 - [x] 多模态解耦核心架构、单猫声纹方言库与四级存储自动瘦身闭环
 - [x] 90M `ESP-AVES2` 共享听觉底座、保呼噜防幻觉校验与 9 类多标签声型探针引擎
 - [x] 三角色物理时间锁、13 项客观姿态视觉融合与零泄漏分组评测体系
-- [ ] **零门槛采集与多品牌家用相机接入**：手机/网页按住即录、原视频一键圈猫脱敏、主流家用 RTSP 摄像头接入与双盲刷卡猫语金标共创
+- [x] **零门槛采集与多品牌家用相机接入**：手机/网页按住即录、原视频一键圈猫脱敏、主流家用 RTSP 摄像头接入与双盲刷卡猫语金标共创
 - [ ] **多猫真实场景盲测**：基于真实自然猫叫与 `+60s` 后续行为样本，完成 9 类声型高精度解锁与跨猫泛化验证
 - [ ] **轻量化硬件与桌面伴侣亮相**：`< 28 g` 脊柱锁轴猫背心 **Snap-Pod** 样机打样，以及护猫耳离体桌面语音伴侣
 
