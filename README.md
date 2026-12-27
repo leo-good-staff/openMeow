@@ -8,10 +8,10 @@
 
 <h1 align="center">openMeow</h1>
 
-<p align="center">Understand what your cat is actually trying to say—a multimodal cat intent translation system built around each cat’s personal dialect.</p>
+<p align="center">openMeow is a multimodal cat intent translation system tailored to each individual cat.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-v1.2-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.2">
+  <img src="https://img.shields.io/badge/Architecture-v1.3-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
   <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
@@ -24,52 +24,70 @@
   <a href="#04-progress-and-roadmap">Roadmap</a>
 </p>
 
-Most “cat translator” apps slice a lone meow out of context and pair it with a random cute caption. Anyone who lives with cats knows why that fails: the exact same vocalization can mean completely different things across different cats—or even from the same cat at different times of day. Walking up and meowing once might mean an empty bowl, a closed bedroom door, or a request for play.
+Your cat walks up and meows. Is it time to refill the bowl, open a door or play for a while? A short call beside the food bowl at breakfast can sound much like the one you hear when your cat brings you a toy in the evening.
 
-**openMeow is a multimodal cat intent translation system built around individual feline differences.** Rather than forcing every cat into a static “universal cat dictionary,” it connects vocalizations, body posture and surrounding context along a single causal timeline—building a **personal dialect library** and **habit profile** for each cat. Every translation comes with a **3-second original audio clip** so you can hear the evidence, see the context, and teach new meanings in a single tap.
+openMeow puts the sound, body posture and surrounding scene on one timeline. It draws on **your cat’s own dialect and daily habits** to suggest a meaning. Each translation includes **three seconds of original audio**. Listen back, confirm what fits or correct it with a tap.
 
-![openMeow system architecture whiteboard: from silent capture and bioacoustic understanding to original-audio translations.](docs/assets/en/01-system-architecture.png)
+![The openMeow system, from silent capture and acoustic analysis to a translation with the original audio](docs/assets/en/01-system-architecture.png)
 
-<p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open full-size vector diagram (SVG)</a></p>
+<p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open the full-size system diagram (SVG)</a></p>
 
-- **Zero-disturbance capture** — Nothing worn by the cat carries a speaker or vibration motor. Capture hardware stays completely silent; all playback happens on the human side.
-- **A dialect library for every cat** — A 90M-parameter bioacoustic backbone provides shared “hearing,” while each cat builds its own lightweight voiceprint dictionary from just a few examples.
-- **Zero-hardware entry to precision wearable** — Phone recordings, off-the-shelf room cameras and the lightweight cat vest all feed one unified data standard.
-- **Privacy masked at the edge** — Human figures are blacked out and GPS/EXIF metadata is stripped locally before any frame can leave the capture layer.
-- **Predict first, verify later** — Live translations are physically locked out of seeing post-call outcomes; an independent async judge checks what happened 60 seconds later, preventing hindsight cheating.
-- **Honest translations, compact memory** — Speaks confidently when evidence aligns, offers choices or admits uncertainty when it doesn’t, and recycles redundant video to cut long-term storage by ~**96%**.
+- **Start with what you have** — Record on your phone or connect a household camera. People are masked and location data is removed before upload. Full-day footage stays at home.
+- **One Snap-Pod, two all-season carriers** — Choose the 17.5 g air-ribbon micro-saddle or the 15.8 g breakaway collar. A room companion camera captures the scene and a bowl scale tracks how much food disappears.
+- **Quiet on the cat** — No speaker or vibration motor touches your cat. Playback comes from your phone or a separate desktop companion.
+- **A dialect for each cat** — A shared 90-million-parameter bioacoustic model distinguishes sounds. The meanings you teach belong to your cat’s own profile.
+- **A prediction you can check** — When the evidence is thin, openMeow offers alternatives or says it is unsure. An independent judge checks the next 60 seconds without rewriting the first prediction.
 
 ---
 
 ## 01 From a Meow to a Meaningful Message
 
-Suppose a cat walks over to its food bowl and meows once. Tracing the architecture diagram above from top to bottom, openMeow turns that sound into a verifiable message in four steps:
+Take that short meow beside the food bowl. If the cat eats a moment later, that helps us check the translation. Here’s how openMeow keeps the first guess separate from that later evidence.
 
-1. **Silent capture** — A smartphone, a room camera or a lightweight cat vest captures the call together with 20 seconds of pre-call context and a 60-second post-call observation window.
-2. **Time-aligned ingestion** — Regardless of which device recorded the event, privacy-sanitized tracks are aligned on one timeline and sealed into a standard `RawEpisodeEnvelope` (vest-free episodes explicitly mark missing tracks and cap confidence at **0.85**).
-3. **Joint acoustic & posture interpretation** — The acoustic engine extracts denoised embeddings and 9-class call traits, searches this cat’s personal dialect prototypes, fuses 13 optional objective posture cues, and issues an immutable first translation **without seeing the 60-second post-call window**.
-4. **Original audio delivery & instant teaching** — Your phone timeline or desktop companion receives the translation card paired with a 3-second audio clip. You can confirm or correct it right away while an async judge verifies what the cat actually did next.
+1. **Silent capture** — A phone or room camera records the call. Continuous capture keeps 20 seconds of context before the call and a separate 60-second window afterward. A worn Snap-Pod stores close-up sound offline.
+2. **Time-aligned ingestion** — Audio, masked frames and available posture tracks are aligned as they arrive. Missing tracks are flagged. Without a wearable, confidence is capped at **0.85**.
+3. **Joint acoustic and posture interpretation** — The interpreter compares nine call types against your cat’s dialect, using up to 13 observable visual cues and the last stable bowl weight before the call. It cannot see whether your cat ate afterward.
+4. **Original audio and instant feedback** — Your phone or desktop companion might show “I’m hungry” with a three-second recording. Confirm or correct it right away. A separate judge checks the footage and weight change over the next 60 seconds.
 
-To fit real life with cats, capture works smoothly across both **everyday vest-free setups** and **high-precision wearable sensing**:
+![A cat wearing the micro-saddle and Snap-Pod beside the room camera, magnetic dock, spare collar and bowl scale](docs/assets/04-home-and-wearable-ecosystem.jpg)
+
+*The home setup. The cat wears just the micro-saddle and pod. The camera, dock and bowl scale stay in the room.*
 
 ### Start with zero custom hardware: phones and household cameras share one four-layer privacy pipeline
 
-Cats spend most of their time unvested, and most owners start with a smartphone or a camera already sitting in the living room. openMeow channels browser hold-to-record clips, raw phone videos and household IP cameras through one four-layer pipeline:
+Hold the record button in a browser, choose a video on your phone or connect your existing camera. All three routes follow the same four steps.
 
-- **Plug-and-play camera profiles** — Built-in read-only RTSP profiles cover mainstream household cameras while keeping credentials locked inside the local system keychain.
-- **Smart audio health check & ring slicing** — Streams are inspected before resampling; narrowband `8 kHz` telephone-grade audio raises a gentle alert that high-pitched kitten harmonics may be lost. Live video rolls through a 30-second ring buffer in 1-second closed groups of pictures (GOP), ignoring steady AC hum and appliance beeps until a real vocalization arrives.
-- **On-device single-frame privacy masking** — Faces and human silhouettes are masked offline automatically—or you simply draw a box around your cat—blacking out everything outside and stripping all EXIF and GPS tags.
-- **One clean exit** — Camera brands, local IPs and raw sample rates stop at the capture boundary, so the core translation engine stays completely hardware-agnostic.
+1. **Connect the source.** Read-only Real Time Streaming Protocol (RTSP) profiles connect household cameras. Camera credentials stay in the local keychain.
+2. **Select the event.** A phone or device in the home checks the source audio before extracting a 16 kHz event track. An 8 kHz stream triggers a warning about lost high frequencies. For live video, a rolling buffer holds 30 seconds in one-second groups and saves a clip when it detects a call.
+3. **Mask people locally.** The device blacks out faces and silhouettes, or you can draw a box around your cat to mask everything else. It removes image metadata, including EXIF and GPS tags. Unconfirmed frames stay on the device.
+4. **Upload only the masked event.** The clip travels over an encrypted HTTPS connection to your paired home workspace. The full-day recording never leaves home.
 
-### Precision wearable sensing: why design a `< 28 g` cat vest instead of a collar?
+### All-season zero-sensation wearables: one 12.4 g silent pebble across an air-ribbon micro-saddle and a breakaway collar
 
-In multi-cat rooms, noisy living rooms, or subtle purring moments, far-field microphones alone can miss quiet signals. For high-precision sensing, openMeow pairs a washable fabric vest with a snap-off sensor pod, **Snap-Pod** (target weight **under 28 g**).
+![Two ways to wear the same Snap-Pod, behind the shoulders on the left and under the chin on the right](docs/assets/05-all-season-dual-carriers.jpg)
 
-Moving the sensor from a collar to **the spinal midline just behind the shoulder blades** solves a basic physical flaw: collars spin freely around a cat’s neck and flip upside down whenever the cat lowers its head to eat, drink or groom, scrambling posture axes and microphone orientation. Anchored along the spine:
-- The **outward microphone** keeps a stable acoustic angle on vocalizations;
-- The **inward back-facing microphone** isolates fabric friction so the denoiser can subtract rubbing noise while preserving low-frequency purrs;
-- The **spinal IMU** captures true posture transitions—crouching, arching, walking or resting;
-- Unclipping `Snap-Pod` lets the fabric vest go straight into the wash.
+*Left, the 17.5 g micro-saddle keeps the pod aligned with the spine. Right, the 15.8 g collar brings the microphones close to the throat. Both weights include the pod.*
+
+Broad fabric panels trap heat in summer and flatten the undercoat in winter. Some cats already wear a collar. Others are more comfortable with narrow straps across the back. All the electronics fit inside **Snap-Pod**, a pebble-shaped recorder. Both fabric carriers are free of circuitry and washable at **40 °C** with the pod removed. Switching takes about a second. The pod reads the magnetic polarity of the mount to identify the carrier.
+
+The pod is designed to measure **34 × 24 × 10.4 mm** and weigh **12.4 g**. For a 3 kg adult cat, that comes to about 0.41% of body weight, under 0.45%. The battery target is **about eight days** per charge. There is **no radio, speaker, vibration or visible flashing light** on the cat. The weights, fitting times and release forces below are design targets.
+
+- **Air-ribbon micro-saddle (5.1 g, 17.5 g with the pod).** Slim 8 mm cooling stretch bands leave **96% of the coat on the back exposed to air** year-round. Magnetic buckles on both sides let you fit it in about five seconds without pulling it over the head. They are designed to release at 1.5–2.5 kgf (kilograms-force) if snagged. The pod sits on the spinal midline just behind the shoulder blades. One microphone faces outward to catch calls, the other helps remove rubbing noise while preserving purrs, and a three-axis motion sensor tracks changes in posture.
+- **Under-chin breakaway collar (3.4 g, 15.8 g with the pod).** A soft 10 mm band releases at a target of 1.5–2.2 kgf. For cats used to collars, the goal is **0 extra days of adjustment**. Close placement under the chin improves the signal-to-noise ratio for quiet calls and **20–55 Hz** purrs. Detecting the collar disables the spinal posture channel so a rotating collar cannot be mistaken for a turn of the body.
+
+### Hardware, firmware and cloud software design
+
+![Modular hardware layout showing the pod’s microphone grille and five gold contacts inside the magnetic ring, both carriers, walnut dock, camera and bowl scale](docs/assets/06-hardware-modular-design.jpg)
+
+![Hardware, firmware and cloud software sketch showing carrier detection, dock sync, local masking, home workspace pairing and translation](docs/assets/en/07-hardware-firmware-cloud-sketch.png)
+
+<p align="center"><a href="docs/assets/en/07-hardware-firmware-cloud-sketch.svg">Open the full-size hardware, firmware and cloud software sketch (SVG)</a></p>
+
+**① Modular wearable and tabletop hardware.** The silent pod fits either washable carrier. The room camera records the scene and the bowl scale weighs the food. Two Hall sensors on the **5-Pin magnetic charging dock** check that the pod is seated before charging and transfer start together. The dock cuts power if contact becomes unstable or the pod is lifted.
+
+**② Two-layer firmware and privacy at the edge.** The pod separates chip drivers from a core written in pure C that manages device state. It processes **20 ms** frames and writes updates to a second slot so the previous model survives a power loss. The dock relays encrypted audio and models without unpacking them, resuming interrupted transfers in **64 KiB** chunks. Clock alignment uses four timestamps from exchanges with a public-network round-trip time (RTT) of **100 ms or less**, with temperature compensation for oscillator drift. The camera masks people locally. The scale filters out bumps, waits for **5 seconds** of stable readings and subtracts the bowl weight.
+
+**③ Outbound HTTPS and home workspace pairing.** The service can run on a public cloud server. The dock, scale and camera initiate every HTTPS connection, so the router needs **no port forwarding**. Generate a **single-use claim code valid for 10 minutes** on the web for each device to join the same home workspace. The first time a new pod docks, a prompt asks which cat wears it. Model updates return over device-initiated connections. Adapters handle hardware and carrier differences so the translation engine sees consistent audio, posture and context.
 
 ### Hearing layered calls and seeing objective body language
 
@@ -77,17 +95,17 @@ Real cat vocalizations rarely stay in neat single-class boxes—a cat often laye
 
 When an episode includes a confirmed masked keyframe, a dedicated vision channel extracts **13 strictly objective physical cues**—visible cat count, lighting, surface and height, nearby landmarks (bowl, window, litter box), action, overall posture, and ear, tail, eyelid, mouth and coat states. The vision model is forbidden from guessing emotions from pictures: a bird outside the window is logged only as a nearby landmark, never hallucinated into “chattering audio.” Unconfirmed or out-of-window frames trigger **0** external vision calls.
 
-### Offline buffering and 24-hour sync: what if the vest uploads hours later?
+### Offline buffering and automatic sync when the pod docks hours later
 
-Two dedicated data buses keep observations and conclusions cleanly separated even across offline gaps: **Bus A** transports wide causal windows (`20s pre-context + call core + 60s outcome`), while **Bus B** delivers translations and owner feedback across mobile, profile and desktop surfaces.
+While the cat wears Snap-Pod, the close-up audio and any posture data stay on the pod. Your phone or camera can send the meow by the bowl right away. When the pod returns to its dock, the system uses the undocking and docking times to correct clock drift and match the close-up recording to the same call.
 
-To save battery and eliminate constant radio transmission on the cat’s back, `Snap-Pod` can record silently offline and batch-upload on its charging dock, using undock and redock timestamps to calibrate clock drift automatically. Below is the seven-state `Bus A` late-merge workflow:
+**Bus A** brings together the 20 seconds before the call, the call itself and the following 60 seconds. **Bus B** carries translations and owner feedback. The diagram shows the seven states an observation can pass through as tracks arrive.
 
 ![Bus A checks late uploads for up to 24 hours. Valid chunks add a revision, disputed chunks go to review, and the first prediction stays intact.](docs/assets/en/03-late-merge-state-machine.png)
 
 <p align="center"><a href="docs/assets/en/03-late-merge-state-machine.svg">Open full-size vector diagram (SVG)</a></p>
 
-Duplicate uploads deduplicate cleanly, corrupted or uncalibrated blocks quarantine safely, and valid late tracks arriving within 24 hours trigger an independent async review—while preserving the original real-time prediction for transparent comparison.
+The system ignores duplicates and sets aside damaged or poorly timed recordings. Valid tracks received within 24 hours of the observation window closing create a new revision for independent review. You can compare it with the first translation, which stays intact.
 
 ---
 
@@ -124,7 +142,7 @@ In each cat’s profile, you can **rename any custom meaning while keeping all i
 
 Fine-tuning a heavyweight neural network separately for each cat demands heavy compute and easily overwrites last week’s vocabulary after two or three new examples.
 
-openMeow keeps **one resident ~90M-parameter contrastive bioacoustic encoder (`ESP-AVES2`)** as a shared auditory backbone—suppressing friction noise while preserving **20–55 Hz** purr rhythms and turning each call into a **768-dimensional voiceprint vector**. Each cat maintains a lightweight vector prototype library plus a tiny **20 KB** spinal posture network that self-calibrates its orientation layer whenever the vest is put back on. Before any newly taught call goes live, the system replays the cat’s historical anchor clips—**automatically rejecting any update that drops recall on an existing meaning by more than `2.0%`**.
+openMeow keeps **one resident ~90M-parameter contrastive bioacoustic encoder (`ESP-AVES2`)** as a shared auditory backbone—suppressing friction noise while preserving **20–55 Hz** purr rhythms and turning each call into a **768-dimensional voiceprint vector**. Each cat has its own library of voiceprints. A **20 KB** spinal posture model recalibrates its orientation each time the micro-saddle goes back on. The collar disables that channel. Before any newly taught call goes live, the system replays the cat’s historical anchor clips—**automatically rejecting any update that drops recall on an existing meaning by more than `2.0%`**.
 
 ### ②-B Upgrades without amnesia: golden audio anchors and atomic shadow swaps
 
@@ -175,8 +193,9 @@ Before locking in the architecture, we tested every modeling assumption on real 
 - [x] 90M `ESP-AVES2` auditory backbone, purr-preserving anti-hallucination checks and 9-class multi-label call probe engine
 - [x] Three-role physical time-lock, 13-cue privacy-first visual fusion and zero-leakage grouped evaluation framework
 - [x] **Zero-threshold capture & multi-brand camera onboarding** — Browser hold-to-record, one-swipe cat box-masking on phone videos, plug-and-play household RTSP camera profiles, and dual-blind swipe cards for gold-standard vocal datasets
-- [ ] **Multi-cat blind trials** — Unlock high-precision 9-class call badges and validate cross-cat generalization plus `+60s` behavioral outcome agreement on natural recordings
-- [ ] **Lightweight wearable & off-body companion hardware** — Under-28 g spinal **Snap-Pod** vest prototype and a cat-ear-safe desktop voice companion
+- [x] **All-season dual-carrier and cloud architecture defined** — Industrial design for the 12.4 g Snap-Pod, 17.5 g air-ribbon micro-saddle and 15.8 g breakaway collar (both totals include the pod), two-layer firmware and outbound HTTPS home workspace pairing
+- [ ] **Blind trials in multi-cat homes** — Validate nine call types and generalization across cats using natural calls and the following 60 seconds of behavior
+- [ ] **Lightweight engineering prototypes and desktop companion** — Build the Snap-Pod circuit board, measure weight and battery life on the bench, and prototype an off-body desktop voice companion designed for sensitive feline ears
 
 ---
 
