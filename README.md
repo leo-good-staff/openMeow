@@ -209,6 +209,8 @@ Before locking in the architecture, we tested every modeling assumption on real 
 - [ ] **Blind trials in multi-cat homes** — Validate nine call types and generalization across cats using natural calls and the following 60 seconds of behavior
 - [ ] **Lightweight engineering prototypes and desktop companion** — Build the Snap-Pod circuit board, measure weight and battery life on the bench, and prototype an off-body desktop voice companion designed for sensitive feline ears
 
+If you live with cats or study them, we’d love to hear about real situations that could throw off the +60 s check or call classification, like cats swapping bowls, pawing food onto the floor or meowing by the bowl for attention. Please share your example on [GitHub Issues](https://github.com/leo-good-staff/openMeow/issues) in text only, without personal details or identifiable photos or videos of your home.
+
 Which calls will be hardest to tell apart in multi-cat blind trials? How much will the Snap-Pod prototype weigh, and how long will a charge last? Use **Star** at the top right to bookmark this whitepaper for the results, or choose **Watch → Custom → Releases** for milestone updates.
 
 ---

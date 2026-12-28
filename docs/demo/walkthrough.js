@@ -3,6 +3,7 @@ const copy = {
     subtitle: 'Interactive Case Walkthrough · Blind-Listening & +60s Verification',
     scope: 'Public recordings with illustrative timelines and readings. No live inference, sign-up, microphone or uploads.',
     cta: 'View Whitepaper & ★ Star on GitHub',
+    benchmarks: 'Read Section 03 Benchmarks →', benchmarkId: '03-benchmarks-why-we-rejected-two-shortcuts',
     illustration: 'Design illustration', before: 'Before the call', first: 'First prediction', check: 'Independent check', later: '+60 s',
     guess: 'What’s your guess?', hint: 'Listen first, then pick one to reveal the prediction.',
     chosen: 'Your guess', reset: 'Try again', unlock: '+60s independent check', next: 'Next case →', again: 'Back to case 01 ↺',
@@ -56,6 +57,7 @@ const copy = {
     subtitle: '互动盲听体验台 · 听 3 秒原声先猜，再看 +60 秒怎么核对',
     scope: '公开猫声样本搭配示例时间线与读数。无需注册，不调用麦克风、不上传，也不做实时推理。',
     cta: '查看完整架构白皮书并在 GitHub 点 ★ Star 收藏',
+    benchmarks: '查看第 03 节实验数据 →', benchmarkId: '03-实测说话为什么放弃两条捷径',
     illustration: '设计示意图', before: '叫声前的现场', first: '当时的首判', check: '独立核对', later: '+60 秒',
     guess: '你猜是哪一种？', hint: '先听原声，再选一项揭晓首判。',
     chosen: '你的选择', reset: '重新猜', unlock: '+60 秒独立核对', next: '下一例 →', again: '回到第 01 例 ↺',
@@ -109,6 +111,8 @@ const copy = {
 
 const byId = id => document.getElementById(id);
 const audio = document.querySelector('audio');
+const whitepaperLinks = document.querySelectorAll('a.cta');
+const repository = whitepaperLinks[0].href;
 const cases = [...document.querySelectorAll('#cases button')];
 const options = [...document.querySelectorAll('#options button')];
 const compare = [...document.querySelectorAll('#compare button')];
@@ -127,6 +131,9 @@ let lesson = null;
 function render() {
   const t = copy[lang];
   const item = t.cases[current];
+  const readme = repository + '/blob/main/' + (lang === 'zh-CN' ? 'README_zh-CN.md' : 'README.md');
+  whitepaperLinks.forEach(link => link.href = lang === 'zh-CN' ? readme : repository);
+  byId('benchmarks').href = readme + '#' + t.benchmarkId;
   document.documentElement.lang = lang;
   document.title = 'openMeow · ' + item.title;
   document.querySelector('meta[name=description]').content = t.subtitle;
