@@ -1,0 +1,274 @@
+const copy = {
+  en: {
+    subtitle: 'Interactive Case Walkthrough · Blind-Listening & +60s Verification',
+    scope: 'Public recordings with illustrative timelines and readings. No live inference, sign-up, microphone or uploads.',
+    cta: 'View Whitepaper & ★ Star on GitHub',
+    illustration: 'Design illustration', before: 'Before the call', first: 'First prediction', check: 'Independent check', later: '+60 s',
+    guess: 'What’s your guess?', hint: 'Listen first, then pick one to reveal the prediction.',
+    chosen: 'Your guess', reset: 'Try again', unlock: '+60s independent check', next: 'Next case →', again: 'Back to case 01 ↺',
+    listen: 'Play', pause: 'Pause', replay: 'Replay', error: 'Audio unavailable. Try playing again.',
+    compare: '🎧 Purr protection · A/B comparison', original: 'A · Low end intact', filtered: 'B · Low end reduced',
+    experiment: 'A keeps the original spectrum below 250 Hz. B simulates generic noise reduction. It cuts the 20–55 Hz band by 13.2 dB, the loss reported for 774 purrs in section 03. Listen for the quiet rumble on headphones.',
+    door: 'Teach “open the door”', play: 'Teach “play with me”', taught: 'Added to this cat’s example dictionary for this case only',
+    credits: 'Audio credits & licenses', sources: 'Four recordings from Freesound, each under its own license. The scenes and predictions are examples, separate from the recordings.',
+    edits: 'Clips trimmed, level-adjusted and transcoded. Case 03B simulates noise reduction. Case 04 filters a real meow to mimic phone playback.',
+    license: 'openMeow contributors license the documentation, diagrams and code for this page under CC BY 4.0. The third-party audio samples are dedicated to the public domain under CC0 1.0 as credited above.',
+    cases: [
+      {
+        tab: 'Food bowl', title: 'Food or attention?', sound: 'Two short meows',
+        context: 'The cat crouches beside the bowl. The last stable food weight was 42.0 g.',
+        guesses: ['More food', 'Some company', 'Not sure yet'],
+        prediction: '“I’m hungry. My bowl’s almost empty!”',
+        reason: 'The call and posture match this cat’s usual request. The time lock cuts off all evidence after the call.',
+        reading: '42.0 g → 38.4 g',
+        evidence: 'Both readings were stable, with no refill in 60 seconds. The change of −3.6 g meets the ≤ −2.0 g threshold. That supports eating. The first prediction stays unchanged.'
+      },
+      {
+        tab: 'Front door', title: 'Out the door or time to play?', sound: 'One soft meow',
+        context: 'A single room camera picks up a soft call by the front door. With no wearable, confidence is capped at 0.85.',
+        guesses: ['Open the door', 'Play together', 'Not sure yet'],
+        prediction: 'Open the door 0.48 · Play with me 0.41',
+        reason: 'Too close to call. The two possibilities stay side by side for the owner to choose.',
+        reading: 'No change in bowl weight',
+        evidence: 'The scale can’t settle this. Play the owner and teach one meaning with a tap. The original pair stays on record.'
+      },
+      {
+        tab: 'Quiet corner', title: 'What does a purr tell you?', sound: 'A low, pulsing purr',
+        context: 'The cat moves away from the bowl and tucks its paws under its body. A low rumble continues.',
+        guesses: ['Wants food', 'Settling down', 'Not sure yet'],
+        prediction: 'Purring, yet moving away from food',
+        reason: 'There’s a 20–55 Hz rhythm, but the cat is loafing away from the bowl. Watch what happens next. A purr alone can’t tell us how the cat feels.',
+        reading: 'The cat stays curled up',
+        evidence: 'There’s no sign of eating. The mixed signals remain on record and the cat’s dictionary stays unchanged.'
+      },
+      {
+        tab: 'New room', title: 'Who made that sound?', sound: 'Three thin, distant calls',
+        context: 'In an unfamiliar room, a phone is playing nearby. The cat’s mouth is out of view.',
+        guesses: ['This cat', 'Phone playback', 'Not sure yet'],
+        prediction: 'Not enough evidence',
+        reason: 'Possible speaker playback or an unfamiliar source. With no reliable match to this cat, we can’t put words in its mouth.',
+        reading: 'The phone goes quiet',
+        evidence: 'The calls stop when playback stops. The source is uncertain, so this clip stays out of the cat’s dictionary.'
+      }
+    ]
+  },
+  'zh-CN': {
+    subtitle: '互动盲听体验台 · 听 3 秒原声先猜，再看 +60 秒怎么核对',
+    scope: '公开猫声样本搭配示例时间线与读数。无需注册，不调用麦克风、不上传，也不做实时推理。',
+    cta: '查看完整架构白皮书并在 GitHub 点 ★ Star 收藏',
+    illustration: '设计示意图', before: '叫声前的现场', first: '当时的首判', check: '独立核对', later: '+60 秒',
+    guess: '你猜是哪一种？', hint: '先听原声，再选一项揭晓首判。',
+    chosen: '你的选择', reset: '重新猜', unlock: '+60 秒独立核对', next: '下一例 →', again: '回到第 01 例 ↺',
+    listen: '播放', pause: '暂停', replay: '重播', error: '音频暂时无法加载，请重新播放。',
+    compare: '🎧 护呼噜降噪 A/B 对比', original: 'A · 保留低频', filtered: 'B · 削弱低频',
+    experiment: 'A 保留 250 Hz 以下的原频谱。B 模拟通用降噪，将 20–55 Hz 频段削弱 13.2 dB。这个数值来自白皮书第 03 节的 774 段呼噜实验。戴上耳机，留意低沉的颤音。',
+    door: '教它“想开门”', play: '教它“想陪玩”', taught: '已加入这只猫的示例词典，仅本例有效',
+    credits: '音频署名与许可', sources: '四段原声来自 Freesound，各自按下列许可使用。场景、首判和后续证据均为独立编写的示例。',
+    edits: '录音经裁剪、音量调整和转码。第 03 例 B 版模拟降噪造成的低频损失，第 04 例对真实猫叫做频带处理以模拟手机外放。',
+    license: 'openMeow 贡献者对项目文档、图表及本页代码采用 CC BY 4.0 授权。上述第三方录音均由原作者按 CC0 1.0 贡献至公有领域。',
+    cases: [
+      {
+        tab: '食盆旁', title: '它在催饭，还是想要你陪？', sound: '两声短喵',
+        context: '猫蹲在食盆旁。食盆上次稳定净重为 42.0 g。',
+        guesses: ['催饭添粮', '求陪互动', '还不确定'],
+        prediction: '“我饿啦，碗里快见底了”',
+        reason: '叫声和姿态都符合这只猫平时催饭的样子。物理时间锁把线索截在叫声结束时，首判看不到后续结果。',
+        reading: '42.0 g → 38.4 g',
+        evidence: '60 秒内没有加粮，两端读数都稳定。净重变化 Δ = −3.6 g，符合 Δ ≤ −2.0 g 的核对条件，支持它吃过东西。首判记录保持不变。'
+      },
+      {
+        tab: '玄关', title: '想开门，还是想找你玩？', sound: '一声轻喵',
+        context: '房间相机在玄关录到一声轻叫。只有这一个来源，猫没戴穿戴设备，置信度上限为 0.85。',
+        guesses: ['想开门', '想陪玩', '还不确定'],
+        prediction: '想让你开门 0.48 · 想让你陪玩 0.41',
+        reason: '两项得分接近，先把两种可能都告诉主人，请主人点选。',
+        reading: '食盆重量没有变化',
+        evidence: '称重分不出这两种意思。试着当一回主人，点选一项教给这只猫，原来的两项候选照旧保留。'
+      },
+      {
+        tab: '角落', title: '听见呼噜，就能放心吗？', sound: '低沉、有节律的呼噜',
+        context: '猫离开食盆，收起前爪，蜷在角落。耳边还有一阵低沉的颤音。',
+        guesses: ['还想吃饭', '准备休息', '还不确定'],
+        prediction: '听到呼噜，猫却离开了食盆',
+        reason: '声音里有 20–55 Hz 的呼噜节律，猫却远离食盆、呈母鸡蹲。留意它接下来的状态，单凭呼噜无法判断它的感受。',
+        reading: '猫依然蜷在角落',
+        evidence: '没有看到进食行为。两条矛盾线索一并保留，暂停更新这只猫的方言词典。'
+      },
+      {
+        tab: '陌生房间', title: '这一声从哪里来？', sound: '三声略显单薄的猫叫',
+        context: '猫刚到陌生房间，旁边的手机正在外放。画面里看不到猫的嘴。',
+        guesses: ['这只猫', '手机外放', '还不确定'],
+        prediction: '这一声没把握',
+        reason: '检出疑似外放或非本猫常态的声源，无法确认是它在叫。先不替猫说话。',
+        reading: '手机停播，叫声也停了',
+        evidence: '来源仍不确定。这段声音不写入这只猫的方言词典。'
+      }
+    ]
+  }
+};
+
+const byId = id => document.getElementById(id);
+const audio = document.querySelector('audio');
+const cases = [...document.querySelectorAll('#cases button')];
+const options = [...document.querySelectorAll('#options button')];
+const compare = [...document.querySelectorAll('#compare button')];
+const teach = [...document.querySelectorAll('#teach button')];
+const recordings = ['bowl.mp3', 'door.mp3', 'purr.wav', 'room.mp3'];
+const modes = ['CONFIRMED', 'CANDIDATES', 'CONFLICT', 'ABSTAIN'];
+const modesZh = ['明确表达', '并列候选', '矛盾提示', '诚实拒识'];
+const query = new URLSearchParams(location.search).get('lang');
+let lang = ['en', 'zh-CN'].includes(query) ? query : (/^zh/i.test(navigator.language) ? 'zh-CN' : 'en');
+let current = 0;
+let filtered = false;
+let guess = null;
+let checked = false;
+let lesson = null;
+
+function render() {
+  const t = copy[lang];
+  const item = t.cases[current];
+  document.documentElement.lang = lang;
+  document.title = 'openMeow · ' + item.title;
+  document.querySelector('meta[name=description]').content = t.subtitle;
+  document.querySelectorAll('[data-copy]').forEach(el => el.textContent = t[el.dataset.copy]);
+  document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === lang));
+  cases.forEach((button, i) => {
+    button.querySelector('span').textContent = t.cases[i].tab;
+    button.setAttribute('aria-pressed', i === current);
+  });
+  byId('question').textContent = item.title;
+  byId('scene').alt = item.tab + ' · ' + t.illustration;
+  byId('context').textContent = item.context;
+  byId('audio-label').textContent = item.sound + (current === 2 ? (filtered ? ' · B' : ' · A') : '');
+  byId('compare').hidden = current !== 2;
+  compare.forEach((button, i) => button.setAttribute('aria-pressed', i === Number(filtered)));
+  options.forEach((button, i) => button.textContent = item.guesses[i]);
+  byId('poll').hidden = guess !== null;
+  byId('result').hidden = guess === null;
+  byId('verify').hidden = checked;
+  byId('outcome').hidden = !checked;
+  byId('finish').hidden = !checked;
+  byId('teach').hidden = current !== 1 || !checked;
+  byId('choice').textContent = guess === null ? '' : t.chosen + ' · ' + item.guesses[guess];
+  const mode = lang === 'zh-CN' ? modesZh[current] + ' · ' + modes[current] : modes[current];
+  byId('mode').textContent = guess === null ? '' : mode;
+  byId('prediction').textContent = guess === null ? '' : item.prediction;
+  byId('reason').textContent = guess === null ? '' : item.reason;
+  byId('reading').textContent = checked ? item.reading : '';
+  byId('evidence').textContent = checked ? item.evidence : '';
+  teach.forEach((button, i) => button.setAttribute('aria-pressed', i === lesson));
+  byId('taught').textContent = lesson === null ? '' : t.taught + ' · ' + item.guesses[lesson];
+  byId('next').textContent = current === cases.length - 1 ? t.again : t.next;
+  updatePlayer();
+}
+
+function updatePlayer() {
+  const t = copy[lang];
+  byId('play').setAttribute('aria-label', audio.ended ? t.replay : audio.paused ? t.listen : t.pause);
+  byId('play').classList.toggle('playing', !audio.paused);
+  byId('clock').textContent = audio.currentTime.toFixed(1) + ' / 3.0 s';
+  byId('wave').style.setProperty('--played', (100 * audio.currentTime / audio.duration || 0) + '%');
+}
+
+let frame;
+function animate() {
+  updatePlayer();
+  if (!audio.paused) frame = requestAnimationFrame(animate);
+}
+audio.addEventListener('play', () => { cancelAnimationFrame(frame); animate(); });
+audio.addEventListener('pause', () => { cancelAnimationFrame(frame); updatePlayer(); });
+audio.addEventListener('ended', updatePlayer);
+audio.addEventListener('error', () => { byId('error').hidden = false; });
+function play() {
+  byId('error').hidden = true;
+  if (audio.error) loadTrack();
+  audio.play().catch(error => {
+    if (error.name !== 'AbortError') byId('error').hidden = false;
+  });
+}
+byId('play').onclick = () => audio.paused ? play() : audio.pause();
+
+// Each bar is the RMS level of a slice of the selected recording.
+const decoder = new OfflineAudioContext(1, 1, 16000);
+async function loadTrack() {
+  const src = './demo/' + (filtered ? 'purr-b.wav' : recordings[current]);
+  if (audio.getAttribute('src') === src && !audio.error) {
+    audio.pause();
+    audio.currentTime = 0;
+    if (byId('wave').childElementCount) return;
+  } else {
+    audio.src = src;
+  }
+  byId('error').hidden = true;
+  const wave = byId('wave');
+  wave.replaceChildren();
+  try {
+    const response = await fetch(src);
+    const buffer = await decoder.decodeAudioData(await response.arrayBuffer());
+    if (audio.getAttribute('src') !== src) return;
+    const bars = document.createDocumentFragment();
+    const samples = buffer.getChannelData(0);
+    const width = Math.floor(samples.length / 80);
+    for (let i = 0; i < 80; i++) {
+      let sum = 0;
+      for (const value of samples.subarray(i * width, (i + 1) * width)) sum += value * value;
+      const bar = document.createElement('i');
+      bar.style.setProperty('--start', i * 1.25 + '%');
+      bar.style.height = Math.min(100, 6 + 175 * (sum / width) ** 0.25) + '%';
+      bars.append(bar);
+    }
+    wave.replaceChildren(bars);
+  } catch {
+    // Native audio playback remains available if waveform decoding fails.
+    if (audio.getAttribute('src') === src && !wave.childElementCount) wave.textContent = '♪';
+  }
+}
+
+function selectCase(index) {
+  current = index;
+  guess = lesson = null;
+  checked = filtered = false;
+  byId('scene').src = current ? './demo/scenes.svg#case' + (current + 1) : './assets/04-home-and-wearable-ecosystem.jpg';
+  loadTrack();
+  render();
+}
+cases.forEach((button, i) => button.onclick = () => selectCase(i));
+options.forEach((button, i) => button.onclick = () => {
+  guess = i;
+  render();
+  byId('initial').focus();
+});
+byId('verify').onclick = () => {
+  checked = true;
+  render();
+  byId('outcome').focus();
+};
+teach.forEach((button, i) => button.onclick = () => {
+  lesson = i;
+  render();
+});
+byId('reset').onclick = () => {
+  selectCase(current);
+  byId('play').focus();
+};
+byId('next').onclick = () => {
+  selectCase((current + 1) % cases.length);
+  cases[current].focus();
+  byId('cases').scrollIntoView({block: 'nearest'});
+};
+compare.forEach((button, i) => button.onclick = () => {
+  const resume = !audio.paused;
+  filtered = Boolean(i);
+  loadTrack();
+  render();
+  if (resume) play();
+});
+document.querySelectorAll('[data-lang]').forEach(button => button.onclick = () => {
+  lang = button.dataset.lang;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
+  render();
+});
+selectCase(0);
+if (location.hash === '#credits') byId('credits').open = true;

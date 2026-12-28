@@ -3,55 +3,63 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/logo.png" width="112" height="112" alt="openMeow">
+  <img src="docs/assets/logo.png" width="76" height="76" alt="openMeow">
 </p>
 
-<h1 align="center">openMeow</h1>
+<h1 align="center">openMeow — Multimodal Cat Intent Translation</h1>
 
 <p align="center">openMeow is a multimodal cat intent translation system tailored to each individual cat.</p>
+
+<p align="center">
+  <a href="https://leo-good-staff.github.io/openMeow/"><img src="https://img.shields.io/badge/%F0%9F%8E%A7-Live_Blind--Listening_Walkthrough-00796B?style=for-the-badge&amp;labelColor=163F3B" alt="🎧 Live Blind-Listening Walkthrough"></a>
+</p>
+
+Your cat walks up to the bowl, gives a short meow and looks back at you. It sounds just like the call you hear when a toy lands at your feet in the evening.
+
+<details>
+<summary><strong>Food or company? Make your guess, then expand to see how we check the next 60 seconds without peeking →</strong></summary>
+
+**Example · At the end of the call**, the cat is crouched by the bowl. The last stable food weight was 42.0 g. Based on the cat’s familiar call and posture, we record “wants food” before seeing any later footage or readings.
+
+**60 seconds later**, the scale settles at 38.4 g with no refill. The 3.6 g drop supports eating. It still leaves room for other reasons the cat called you over. The original prediction stays on record.
+
+</details>
+
+<p align="center"><a href="https://leo-good-staff.github.io/openMeow/"><strong>🎧 Live Blind-Listening Walkthrough · Hear three seconds and make your guess →</strong></a></p>
+
+![A cat wearing the micro-saddle and Snap-Pod beside the room camera, magnetic dock, spare collar and bowl scale](docs/assets/04-home-and-wearable-ecosystem.jpg)
+
+*Design illustration. The cat wears only the micro-saddle and pod. The room camera, dock and bowl scale stay nearby.*
+
+openMeow lines up sound, posture and surroundings with **your cat’s own dialect and habits**. Each translation comes with **three seconds of original audio** you can replay, confirm or correct. When the clues are thin, you’ll see alternatives or a simple “I’m not sure.”
 
 <p align="center">
   <img src="https://img.shields.io/badge/Architecture-v1.3-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
-  <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
 </p>
 
 <p align="center">
-  <a href="#01-from-a-meow-to-a-meaningful-message">How It Works</a> ·
+  <a href="#01-how-to-check-a-cat-translators-prediction">How It Works</a> ·
   <a href="#02-why-it-actually-learns-instead-of-guessing">Core Mechanisms</a> ·
   <a href="#03-benchmarks-why-we-rejected-two-shortcuts">Benchmarks</a> ·
   <a href="#04-progress-and-roadmap">Roadmap</a>
 </p>
 
-Your cat walks up and meows. Is it time to refill the bowl, open a door or play for a while? A short call beside the food bowl at breakfast can sound much like the one you hear when your cat brings you a toy in the evening.
-
-openMeow puts the sound, body posture and surrounding scene on one timeline. It draws on **your cat’s own dialect and daily habits** to suggest a meaning. Each translation includes **three seconds of original audio**. Listen back, confirm what fits or correct it with a tap.
-
-![The openMeow system, from silent capture and acoustic analysis to a translation with the original audio](docs/assets/en/01-system-architecture.png)
-
-<p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open the full-size system diagram (SVG)</a></p>
-
-- **Start with what you have** — Record on your phone or connect a household camera. People are masked and location data is removed before upload. Full-day footage stays at home.
-- **One Snap-Pod, two all-season carriers** — Choose the 17.5 g air-ribbon micro-saddle or the 15.8 g breakaway collar. A room companion camera captures the scene and a bowl scale tracks how much food disappears.
-- **Quiet on the cat** — No speaker or vibration motor touches your cat. Playback comes from your phone or a separate desktop companion.
-- **A dialect for each cat** — A shared 90-million-parameter bioacoustic model distinguishes sounds. The meanings you teach belong to your cat’s own profile.
-- **A prediction you can check** — When the evidence is thin, openMeow offers alternatives or says it is unsure. An independent judge checks the next 60 seconds without rewriting the first prediction.
-
 ---
 
-## 01 From a Meow to a Meaningful Message
+## 01 How to Check a Cat Translator’s Prediction
 
-Take that short meow beside the food bowl. If the cat eats a moment later, that helps us check the translation. Here’s how openMeow keeps the first guess separate from that later evidence.
+Start with a phone or a camera you already own. A wearable adds close-up sound, and a scale tracks changes in the bowl. Whatever the setup, the end of the call divides the timeline in two.
 
 1. **Silent capture** — A phone or room camera records the call. Continuous capture keeps 20 seconds of context before the call and a separate 60-second window afterward. A worn Snap-Pod stores close-up sound offline.
 2. **Time-aligned ingestion** — Audio, masked frames and available posture tracks are aligned as they arrive. Missing tracks are flagged. Without a wearable, confidence is capped at **0.85**.
 3. **Joint acoustic and posture interpretation** — The interpreter compares nine call types against your cat’s dialect, using up to 13 observable visual cues and the last stable bowl weight before the call. It cannot see whether your cat ate afterward.
 4. **Original audio and instant feedback** — Your phone or desktop companion might show “I’m hungry” with a three-second recording. Confirm or correct it right away. A separate judge checks the footage and weight change over the next 60 seconds.
 
-![A cat wearing the micro-saddle and Snap-Pod beside the room camera, magnetic dock, spare collar and bowl scale](docs/assets/04-home-and-wearable-ecosystem.jpg)
+![The openMeow system, from silent capture and acoustic analysis to a translation with the original audio](docs/assets/en/01-system-architecture.png)
 
-*The home setup. The cat wears just the micro-saddle and pod. The camera, dock and bowl scale stay in the room.*
+<p align="center"><a href="docs/assets/en/01-system-architecture.svg">Open the full-size system diagram (SVG)</a></p>
 
 ### Start with zero custom hardware: phones and household cameras share one four-layer privacy pipeline
 
@@ -134,7 +142,7 @@ Every card you receive pairs its translation with a **3-second original audio cl
 | `CONFIRMED` | Matches a known prototype for this cat with aligned posture and context—speaks directly in the first person: “I’m hungry.” |
 | `CANDIDATES` | Two meanings score closely—presents both “Feed me” and “Follow me” for a one-tap choice. |
 | `CONFLICT` | “Purring detected, yet backing away from the bowl.” Reports both observations, pauses dialect updates, and avoids medical claims. |
-| `ABSTAIN` | “I haven’t learned this call yet.” Invites you to teach it on the spot and adds it to this cat’s personal vocabulary. |
+| `ABSTAIN` | “I’m not sure about that sound.” A new call from a known cat can be taught. Possible speaker playback or an unknown source stays out of the cat’s dictionary. |
 
 In each cat’s profile, you can **rename any custom meaning while keeping all its collected audio clips**, or **forget** a custom dialect in one click.
 
@@ -167,6 +175,10 @@ Two-phase tombstone cleanup records deletions transactionally before unlinking f
 
 ## 03 Benchmarks: Why We Rejected Two “Shortcuts”
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
+</p>
+
 Two questions come up naturally when designing a cat translator today: **“Why not plug in an off-the-shelf AI denoiser?”** and **“Why not just fine-tune an end-to-end omni-modal LLM to listen to cats?”**
 
 Before locking in the architecture, we tested every modeling assumption on real GPUs with experiments designed to disprove shortcuts:
@@ -197,8 +209,10 @@ Before locking in the architecture, we tested every modeling assumption on real 
 - [ ] **Blind trials in multi-cat homes** — Validate nine call types and generalization across cats using natural calls and the following 60 seconds of behavior
 - [ ] **Lightweight engineering prototypes and desktop companion** — Build the Snap-Pod circuit board, measure weight and battery life on the bench, and prototype an off-body desktop voice companion designed for sensitive feline ears
 
+Which calls will be hardest to tell apart in multi-cat blind trials? How much will the Snap-Pod prototype weigh, and how long will a charge last? Use **Star** at the top right to bookmark this whitepaper for the results, or choose **Watch → Custom → Releases** for milestone updates.
+
 ---
 
 ## License & Note
 
-This public repository serves as the continuously updated product architecture, benchmark and roadmap whitepaper for **openMeow**. Text and hand-drawn diagrams are published under [CC BY 4.0](LICENSE).
+This public repository serves as the continuously updated product architecture, benchmark and roadmap whitepaper for **openMeow**. The documentation, diagrams and static walkthrough page, including its code, are licensed under [CC BY 4.0](LICENSE). The four third-party recordings are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the [audio credits](https://leo-good-staff.github.io/openMeow/#credits) for each creator and source.

@@ -3,55 +3,63 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/logo.png" width="112" height="112" alt="openMeow">
+  <img src="docs/assets/logo.png" width="76" height="76" alt="openMeow">
 </p>
 
-<h1 align="center">openMeow</h1>
+<h1 align="center">openMeow · 多模态猫咪意图翻译</h1>
 
 <p align="center">openMeow 是面向每只猫个体差异的多模态猫咪意图翻译系统。</p>
+
+<p align="center">
+  <a href="https://leo-good-staff.github.io/openMeow/?lang=zh-CN"><img src="https://img.shields.io/badge/%F0%9F%8E%A7-%E5%9C%A8%E7%BA%BF%E7%9B%B2%E5%90%AC%E4%BD%93%E9%AA%8C%E5%8F%B0-00796B?style=for-the-badge&amp;labelColor=163F3B" alt="🎧 在线盲听体验台"></a>
+</p>
+
+猫走到食盆旁，短短地喵了一声，又回头望着你。早上添粮前它这么叫，晚上叼着玩具来找你时，听起来也差不多。
+
+<details>
+<summary><strong>它在催饭，还是想让你跟过去？先选一个答案，点开看我们怎样在不偷看结局的前提下用随后 60 秒核对 →</strong></summary>
+
+**示例 · 叫声结束时**，猫蹲在碗边，食盆上一次稳定净重是 42.0 g。结合它以前的叫法，先记下“想吃饭”，此时还看不到后面的画面和称重。
+
+**60 秒后**，碗里的粮稳定在 38.4 g，期间没人添粮。少了 3.6 g，支持它吃过东西。至于它叫你过去的原因，还要结合现场判断。最初那条记录原样保留。
+
+</details>
+
+<p align="center"><a href="https://leo-good-staff.github.io/openMeow/?lang=zh-CN"><strong>🎧 在线盲听体验台 · 听 3 秒原声，猜猜这声喵 →</strong></a></p>
+
+![猫佩戴镂空微鞍与 Snap-Pod，旁边是房间相机、磁吸底座、替换项圈和带称重垫的食盆](docs/assets/04-home-and-wearable-ecosystem.jpg)
+
+*穿戴设计示意图。猫只戴微鞍和采集豆，房间相机、磁吸底座和食盆称重垫留在一旁。*
+
+openMeow 把叫声、姿态和现场放在同一条时间线上，结合**这只猫的方言和习惯**判断它想做什么。每条翻译附有 **3 秒原声**，你可以回听，点一下确认或纠正。证据不足时，你会看到几种可能，或一句“这声还没把握”。
 
 <p align="center">
   <img src="https://img.shields.io/badge/Architecture-v1.3-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
-  <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
 </p>
 
 <p align="center">
-  <a href="#01-从一声猫叫到一句听得懂的话">产品体验与工作原理</a> ·
+  <a href="#01-怎样核对食盆旁的这一声喵">产品体验与工作原理</a> ·
   <a href="#02-怎么保证它是真听懂而不是瞎蒙">核心技术机制</a> ·
   <a href="#03-实测说话为什么放弃两条捷径">实验实测</a> ·
   <a href="#04-产品进展与路线图">路线图</a>
 </p>
 
-猫走到你脚边叫了一声。它想让你添粮、开门，还是陪它玩一会儿？即使是同一只猫，早晨守在食盆旁的一声短喵，和晚上叼着玩具发出的那一声，听上去也可能很像。
-
-openMeow 把叫声、姿态和当时的现场放在同一条时间线上，结合这只猫的**专属方言库**和**生活习惯档案**判断它可能想做什么。每条翻译都附带 **3 秒原声切片**。你可以回听，确认或纠正这次判断，让系统记住你和猫之间的暗号。
-
-![openMeow 全景系统架构手绘白板图，从静默采集、声学与姿态理解到原声呈现](docs/assets/01-system-architecture.png)
-
-<p align="center"><a href="docs/assets/01-system-architecture.svg">放大查看全景架构矢量图（SVG）</a></p>
-
-- **零硬件起步** — 用手机或现有家用摄像头就能记录猫叫。人像和定位信息在上传前就地处理，全天原始监控留在家里。
-- **四季无感一豆双戴** — 一枚 Snap-Pod 可在 17.5 g 冰丝镂空微鞍和 15.8 g 防勒快拆项圈之间切换。家庭伴侣相机看现场，食盆称重垫记录碗里少了多少克。
-- **安静地听** — 猫身上 0 扬声器、0 震动，只有手机和离体桌面伴侣负责回放。
-- **每只猫有自己的方言库** — 9,000 万参数的生物声学模型负责辨别声音，你教过的含义单独记在这只猫的档案里。
-- **先翻译，后核对** — 证据不足时给出候选或坦白“这声还没听懂”。随后 60 秒的行为只供独立裁判复核，不能改写当时的判断。
-
 ---
 
-## 01 从一声猫叫，到一句听得懂的话
+## 01 怎样核对食盆旁的这一声喵
 
-就拿食盆旁的短喵来说。猫后来吃了多少，可以帮助核对翻译，却不能提前用来猜它想说什么。下面四步展示了系统如何把当时听到的声音和事后看到的结果分开。
+用手机或已有摄像头就能开始。穿戴豆能补上近处的声音，称重垫能补上碗里的变化。无论接入几种设备，叫声结束的那一刻都把时间线一分为二。
 
 1. **静默捕捉** — 手机或房间相机录下猫叫。连续采集时，系统保留叫声前 20 秒的现场，另留 60 秒观察后续行为。佩戴的 Snap-Pod 在豆内离线记录近场声音。
 2. **多源对齐入站** — 把已收到的音轨、脱敏画面和可用姿态按时间对齐。缺失轨道明确标出，无穿戴时置信度上限为 **0.85**。
 3. **声学与姿态联合解译** — 系统从 9 类声型中辨认叫声，查这只猫的方言库，再结合可用的 13 项客观视觉线索和叫声前的食盆净重。它此刻看不到猫后来有没有吃。
 4. **原声呈现与即时调教** — 你在手机或桌面伴侣上收到“我想吃饭啦”和 3 秒原声，可以当场确认或纠正。独立裁判再对照随后 60 秒的画面和克重变化，核验这次判断。
 
-![猫佩戴镂空微鞍与 Snap-Pod，旁边是房间相机、磁吸底座、替换项圈和带称重垫的食盆](docs/assets/04-home-and-wearable-ecosystem.jpg)
+![openMeow 全景系统架构手绘白板图，从静默采集、声学与姿态理解到原声呈现](docs/assets/01-system-architecture.png)
 
-*居家穿戴示意图。猫身上只有微鞍和采集豆，房间相机、磁吸底座与食盆称重垫各守一处。*
+<p align="center"><a href="docs/assets/01-system-architecture.svg">放大查看全景架构矢量图（SVG）</a></p>
 
 ### 零硬件起步：手机与家用摄像头共用四层隐私流水线
 
@@ -134,7 +142,7 @@ openMeow 从底层权限上把**当场猜测**和**事后验真**拆成了三个
 | `CONFIRMED` 确认 | 叫声落在这只猫熟悉的方言原型内，姿态与现场也吻合，直接用第一人称替猫开口：“我想吃饭啦。” |
 | `CANDIDATES` 候选 | 两种可能都很接近，并列摆出“想吃饭”和“想让你跟过去”，由主人一键点选。 |
 | `CONFLICT` 矛盾 | “听到了呼噜声，但它正往后退躲开食盆。”如实陈述矛盾现象、暂停写入方言库，绝不越界下医疗结论。 |
-| `ABSTAIN` 未知 | “这声新叫法我还没把握。”主人可当场示范含义，系统立刻收进这只猫的个人词条。 |
+| `ABSTAIN` 未知 | “这一声没把握。”来源可靠的新叫法可以请主人示教。疑似外放或声源不明时，不替猫说话，也不写入方言库。 |
 
 在每只猫的专属档案里，主人随时可以**给某条方言换个更贴切的说法（同时完整保留以前攒下的原声样本）**，也可以**一键忘却**不再需要的自定义词条。
 
@@ -167,6 +175,10 @@ openMeow 换了一种更轻巧稳健的做法：算力侧只常驻一份约 **9,
 
 ## 03 实测说话：为什么放弃两条“捷径”
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Audio_Backbone-ESP--AVES2_90M-6245A4?style=flat-square&amp;labelColor=132C42" alt="Audio Backbone: ESP-AVES2 90M">
+</p>
+
 在架构定型前，很多人会问两个直觉问题：**“为什么不直接套现成的AI降噪模型？”**、**“现在多模态大模型这么火，为什么不直接拿一个端到端大模型微调听猫叫？”**
 
 openMeow 的每一项核心技术选型，都先在真实 GPU 上跑过“先证伪、再采用”的公开数据集盲测对照：
@@ -197,8 +209,10 @@ openMeow 的每一项核心技术选型，都先在真实 GPU 上跑过“先证
 - [ ] **多猫真实场景盲测** — 对照自然猫叫与随后 60 秒的行为，验证 9 类声型识别及跨猫泛化能力
 - [ ] **轻量化硬件工程样机与桌面伴侣打样** — 完成 Snap-Pod 电路打样、台架称重与续航实测，制作护猫耳的离体桌面语音伴侣
 
+想看多猫盲测中哪些叫声最容易猜错，或是 Snap-Pod 样机到底有多重、能用多久？点右上角 **Star** 收藏白皮书，方便回来看实测。也可以通过 **Watch → Custom → Releases** 订阅里程碑更新。
+
 ---
 
 ## 版权与说明
 
-本公开仓作为 openMeow 持续更新的产品架构、实验实测与演进白皮书，文档与手绘架构图采用 [CC BY 4.0](LICENSE) 协议发布。
+本公开仓作为 openMeow 持续更新的产品架构、实验实测与演进白皮书，文档、图表和静态体验页（含页面代码）采用 [CC BY 4.0](LICENSE) 协议发布。四段第三方录音均由原作者按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 贡献至公有领域，详见[音频署名与来源](https://leo-good-staff.github.io/openMeow/?lang=zh-CN#credits)。

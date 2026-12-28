@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hear a real cat call, make your guess and check a separate 60-second example timeline with openMeow.">
+  <title>openMeow · Blind listening</title>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="stylesheet" href="./demo/style.css">
+  <script src="./demo/walkthrough.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap toolbar">
+      <div class="brand"><img src="./assets/logo.png" width="40" height="40" alt="">openMeow</div>
+      <div class="languages">
+        <button lang="en" data-lang="en">English</button>
+        <button lang="zh-CN" data-lang="zh-CN">简体中文</button>
+      </div>
+      <a class="cta" href="https://github.com/leo-good-staff/openMeow" data-copy="cta"></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p data-copy="subtitle"></p>
+      <h1><span id="question"></span><svg width="40" height="36" viewBox="0 0 40 36" fill="none" stroke="#dd7934" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path d="M5 18 12 4M15 23 31 12M20 31 35 30"/></svg></h1>
+      <p data-copy="scope"></p>
+    </div>
+    <nav id="cases">
+      <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18l-2 6H5zM2 20h20M6 12a3 3 0 0 1 3-4 3.4 3.4 0 0 1 6 0 3 3 0 0 1 3 4"/></svg><span></span></button>
+      <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4h13v17M6 4l9-2v20l-9-1M12 12v1"/></svg><span></span></button>
+      <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM17 2v8M13 6h8"/></svg><span></span></button>
+      <button><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="12" height="20" rx="3"/><path d="M9 18h2M19 9q2 3 0 6M21 6q4 6 0 12"/></svg><span></span></button>
+    </nav>
+    <article>
+      <div class="listen">
+        <figure>
+          <img id="scene" src="./assets/04-home-and-wearable-ecosystem.jpg" alt="">
+          <figcaption data-copy="illustration"></figcaption>
+        </figure>
+        <div class="player">
+          <audio preload="auto" src="./demo/bowl.mp3"></audio>
+          <button id="play" aria-label="Play">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z"/></svg>
+          </button>
+          <div class="track">
+            <div class="row"><strong id="audio-label"></strong><span id="clock"></span></div>
+            <div id="wave" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p id="error" role="alert" data-copy="error" hidden></p>
+        <div id="compare" hidden>
+          <strong data-copy="compare"></strong>
+          <div class="pair">
+            <button data-copy="original"></button>
+            <button data-copy="filtered"></button>
+          </div>
+          <p data-copy="experiment"></p>
+        </div>
+      </div>
+      <section class="story">
+        <div class="event">
+          <h2><span class="time">t ≤ 0</span><span data-copy="before"></span></h2>
+          <p id="context"></p>
+        </div>
+        <div id="poll">
+          <h3 data-copy="guess"></h3>
+          <div id="options"><button></button><button></button><button></button></div>
+          <p id="hint" data-copy="hint"></p>
+        </div>
+        <div id="result" hidden>
+          <div class="row response"><span id="choice"></span><button class="link" id="reset" data-copy="reset"></button></div>
+          <div class="event" id="initial" tabindex="-1">
+            <h2><span class="time">t = 0</span><span data-copy="first"></span><b id="mode"></b></h2>
+            <h3 id="prediction"></h3>
+            <p id="reason"></p>
+          </div>
+          <button class="action" id="verify" data-copy="unlock"></button>
+          <div class="event" id="outcome" hidden tabindex="-1">
+            <h2><span class="time" data-copy="later"></span><span data-copy="check"></span></h2>
+            <h3 id="reading"></h3>
+            <p id="evidence"></p>
+            <div id="teach" hidden>
+              <div class="pair"><button data-copy="door"></button><button data-copy="play"></button></div>
+              <p id="taught" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <div id="finish" hidden>
+      <a class="cta" href="https://github.com/leo-good-staff/openMeow" data-copy="cta"></a>
+      <button class="link" id="next"></button>
+    </div>
+    <noscript>Enable JavaScript to play the cases. 请启用 JavaScript 体验盲听。</noscript>
+  </main>
+  <footer class="wrap">
+    <details id="credits">
+      <summary data-copy="credits"></summary>
+      <p data-copy="sources"></p>
+      <ol>
+        <li><a href="https://freesound.org/people/dsp9000/sounds/76590/">Nagging Cat.wav</a> · dsp9000 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li><a href="https://freesound.org/people/UncleSigmund/sounds/246037/">meow.wav</a> · UncleSigmund · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li><a href="https://freesound.org/people/CapsLok/sounds/254080/">Cat Purr.wav</a> · CapsLok · A/B · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li><a href="https://freesound.org/people/nekoninja/sounds/414042/">cat meowing</a> · nekoninja · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+      </ol>
+      <p><a href="https://zenodo.org/records/4060432">FSD50K · Zenodo 4060432</a> · <span data-copy="edits"></span></p>
+      <p><span data-copy="license"></span> <a href="https://github.com/leo-good-staff/openMeow/blob/main/LICENSE">LICENSE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </details>
+  </footer>
+</body>
+</html>
