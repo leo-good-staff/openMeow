@@ -12,7 +12,7 @@ const copy = {
     experiment: 'A keeps the original spectrum below 250 Hz. B simulates generic noise reduction. It cuts the 20–55 Hz band by 13.2 dB, the loss reported for 774 purrs in section 03. Listen for the quiet rumble on headphones.',
     door: 'Teach “open the door”', play: 'Teach “play with me”', taught: 'Added to this cat’s example dictionary for this case only',
     credits: 'Audio credits & licenses', sources: 'Four recordings from Freesound, each under its own license. The scenes and predictions are examples, separate from the recordings.',
-    edits: 'Clips trimmed, level-adjusted and transcoded. Case 03B simulates noise reduction. Case 04 filters a real meow to mimic phone playback.',
+    edits: 'Clips trimmed, level-adjusted and transcoded. Case 03B simulates noise reduction. Case 04 filters a real meow to sound like phone playback.',
     license: 'openMeow contributors license the documentation, diagrams and code for this page under CC BY 4.0. The third-party audio samples are dedicated to the public domain under CC0 1.0 as credited above.',
     cases: [
       {
