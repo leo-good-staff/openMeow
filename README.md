@@ -16,14 +16,14 @@
 
 In the morning, your cat crouches by an empty bowl and gives a short meow. Time for a refill. That evening, you close the bedroom door. The same cat trots after you, sits down outside the door and gives the same short meow. This time, she wants in.
 
-Play the two recordings back and you might struggle to tell them apart. **The clue is what happened in the ten or fifteen seconds before each call.** openMeow puts your cat’s movements and yours in order, then compares the call with others you’ve heard from her. You can replay **three seconds of the original audio**, see what led to the translation and tap to confirm or correct it.
+Play the two recordings back and you might struggle to tell them apart. **The clue is what happened in the ten or fifteen seconds before each call.** openMeow puts your cat’s movements and yours in order, then compares the call with others you’ve heard from her. You can replay **three seconds of the original audio**, see what led to the translation and talk back to her. If openMeow got it wrong, you can tell it what happened.
 
 <details>
-<summary><strong>What if there’s still food in the bowl? See how we check a prediction of “I’m hungry.”</strong></summary>
+<summary><strong>There’s still food in the bowl. How do we check a translation of “I’m hungry”?</strong></summary>
 
 In the listening demo, the cat crouches beside the bowl. When the call ends, the last steady reading on the scale is 42.0 g. The call and posture suggest “I’m hungry.” That prediction goes on record first.
 
-After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop of 3.6 g supports the idea that the cat ate. The scale can’t tell you whether she also wanted company while she ate. You can compare the original prediction with what happened next.
+After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop of 3.6 g fits the prediction. To say she ate those 3.6 g, we’d need to see who was at the bowl and whether anyone touched it. The scale can’t tell us if she wanted company while she ate, either.
 
 </details>
 
@@ -34,7 +34,7 @@ After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop 
 *Design illustration. The cat wears just the micro-saddle and pod. The camera, magnetic dock and bowl scale stay in the room.*
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-v1.4-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.4">
+  <img src="https://img.shields.io/badge/Architecture-v1.5-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.5">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
 </p>
@@ -50,7 +50,17 @@ After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop 
 
 ## 01 How to Check a Cat Translator’s Prediction
 
-Hold the record button in your browser or choose a video on your phone. You can start with just a short meow. If your cat uses that sound for several things, you can pick a meaning from the choices on screen.
+All you need is a phone or computer. Introduce your cat the way you would to a friend. “Chestnut is usually quiet, but the moment I close the door, she comes running.” There’s no form to fill out or list of personality types to choose from. If you leave out her age or sex, openMeow marks it as unknown.
+
+**A name is enough to start.** If that’s all openMeow knows, it leaves her personality field blank. Your cat speaks in the first person, in plain words and a neutral voice. You can add details or ask for a change like “Speak a little slower.” Over time, her calls, daily movements and your corrections shape both the way she phrases things and the distinctive synthesized voice you hear. The clues from the scene still determine what she means.
+
+Hold the record button in your browser or choose a video on your phone. Even a short meow will do. If she uses it for several things, you’ll see the possibilities side by side. If you switch on automatic playback on your phone or computer, **only new translations marked “Confirmed” on the first try are read aloud**. Old messages, later revisions, uncertain translations, timeline updates and answers to your questions stay quiet.
+
+### Talk back in your own voice
+
+Record up to **15 seconds** of yourself calling her over the way you usually do. Say “Come here,” tap play and she’ll hear your own voice. You can pair a text reply with your usual recorded call. If you haven’t recorded one yet, openMeow asks you to do that first. It never generates an imitation of your voice. Replying leaves the translation alone.
+
+First, your phone or a companion speaker in the room has to confirm that the recording finished playing. Only then does openMeow watch for your cat to come closer. If it sees her approach in the next **60 seconds**, it adds one entry to her timeline. Otherwise it adds nothing.
 
 ### What a camera can tell you before the meow
 
@@ -59,7 +69,7 @@ A camera you already own can help fill in the sequence of events. It connects in
 1. **Someone moves.** When the camera detects a clear change in position, the device first records an action such as “someone approached the door” or “someone got up and left.” It does this locally, without identifying anyone. It then blacks out faces and bodies and removes image metadata, including EXIF and location tags. On a phone, you can draw a box around your cat to hide everything else. Only clips that pass the masking check can leave the device, over an encrypted connection.
 2. **The weight of the food changes.** The scale filters out bumps and subtracts the bowl’s weight. It logs a change of **at least 1.5 g** once it holds steady for **5 seconds**. The weight alone can’t tell you which cat ate.
 3. **Your cat calls.** Until then, the movements and readings simply go on your cat’s timeline. A meow wakes the translator. It lines up the sound and posture with what just happened. It flags any missing recordings or movement data. Without a wearable, confidence tops out at **0.85**.
-4. **You can ask a question, too.** “When did she eat today? Did she drink any water afterward?” A question in the chat wakes the translator to look up recorded facts. If there’s no record, it says so. Asking a question leaves the voiceprint dictionary untouched.
+4. **You can ask a question, too.** “How much did she eat today? How many meals was that? Did she drink any water afterward?” The answers draw only on records for the time you asked about. If there’s no record, openMeow says so. Asking leaves the voiceprint dictionary untouched.
 
 For live video, the camera keeps the last 30 seconds on the device in one-second blocks. That leaves room to look back 20 seconds before a call. The system extracts a 16 kHz audio track. If the source is below 16 kHz, such as an 8 kHz recording, a warning tells you that higher notes may already be missing.
 
@@ -75,7 +85,7 @@ For live video, the camera keeps the last 30 seconds on the device in one-second
 
 Some cats already wear a collar. Others tolerate narrow straps across the back more readily. **Snap-Pod** holds all the electronics, so you can remove it and wash either carrier at **40 °C**. A swap takes about a second. The pod reads the polarity of the magnets in the mount to tell which carrier it’s on.
 
-The design calls for a **34 × 24 × 10.4 mm** pod weighing **12.4 g**. That’s about 0.41% of a 3 kg adult cat’s weight, under 0.45%. The battery target is about **8 days** per charge. Nothing on the cat transmits radio signals, plays sound, vibrates or flashes.
+The design calls for a **34 × 24 × 10.4 mm** pod weighing **12.4 g**. That’s about 0.41% of a 3 kg adult cat’s weight, under 0.45%. The battery target is about **8 days** per charge. The micro-saddle, collar and pod have **no speakers or vibration motors**. Nothing on the cat transmits radio signals or flashes.
 
 We still need to measure the weights, fitting times and release forces on physical prototypes.
 
@@ -124,18 +134,32 @@ Once you open the door and your cat slips inside and goes quiet, it’s easy to 
 2. **A separate check follows the next 1 to 5 minutes.** At the bowl, it looks for a drop in the stable weight reading within **60 seconds**. For a door or a game, it follows the sequence for **3 to 5 minutes**. Did your cat walk in and stop calling when you opened the door? Did she chase the feather wand when you took it out? If another cat joins in or someone adds food, the system immediately stops linking the outcome to that call. It records checks and your feedback separately, leaving the first prediction intact.
 3. **A routine takes several days to establish.** Say your cat goes for a drink **5–15 minutes** after eating dry food. That pattern needs confirmation on **at least 3 local calendar days** and in **at least 3 separate sessions** before it goes into her routine. Three meals on the same day won’t do. House rules you add yourself stay separate.
 
-Each translation includes a **3-second recording**. The wording depends on how well the clues fit.
+Each translation includes a **3-second recording**. Your cat speaks in the first person, and you can hear how well the clues fit.
 
 | Response | What you’ll see |
 | --- | --- |
-| `CONFIRMED` | It’s dinnertime, but your cat just followed you to the bedroom and sat down by the closed door. Her call and movements agree. “I’m at the door. Will you let me in?” |
-| `CANDIDATES` | You have a recording of a familiar meow but no clues about what led up to it. “Feed me” and “Open the door” appear side by side for you to choose. Dinnertime alone can’t settle it. |
-| `CONFLICT` | “I hear purring, but she’s backing away from the bowl.” Both observations stay on record. The dictionary stays as it was. |
-| `ABSTAIN` | “I’m not sure about that sound.” You can teach a new call if you know it came from your cat. Possible speaker playback and sounds of uncertain origin stay out of the dictionary. |
+| `CONFIRMED` | “I’m at the door. Will you let me in?” It’s dinnertime, but she followed you to the bedroom and sat by the door you just closed. Her call and movements agree. |
+| `CANDIDATES` | “Can you tell if I want dinner or if I want you to open the door?” With just a short meow and no lead-up, both choices stay side by side. Dinnertime alone can’t settle it. |
+| `CONFLICT` | “I’m still purring, but I’m backing away from my bowl.” Both clues stay on record. The dictionary stays as it was, and openMeow draws no medical conclusions. |
+| `ABSTAIN` | “I couldn’t make out that sound.” If the source is unclear or it sounds like phone playback, openMeow won’t invent a request or add the clip to her dictionary. |
+
+**“So how much did she eat today?”** Think back to the bowl. Before counting grams or meals for this cat, openMeow checks for a steady drop in food weight, with no one refilling, emptying or moving the bowl and no other cat interfering. The camera also has to show her alone at the bowl. If any of that is missing, you’ll hear only what the scale can tell you. “My bowl is 3.6 grams lighter. I can’t tell who ate it.”
+
+“Today” means the local calendar day. If she comes back for another bite less than 30 minutes later, it counts as the same meal.
 
 ### ②-A Will teaching “open the door” erase “feed me”?
 
-If each sound had room for one meaning, teaching “open the door” could erase “feed me.” openMeow groups **similar calls from the same cat** into a voiceprint cluster. One cluster of short meows can mean food, an open door or a game. Each meaning needs an example you’ve confirmed or an outcome the system has verified.
+Suppose the meow at the door came through as “I’m hungry.” Tap **“Wrong translation”** to hear the **3-second clip**, read what led up to it and look through up to **4 snapshots** from the **20 seconds** before the meow, all on one screen. The images appear in order, with people’s faces and bodies masked. A single photo, an audio-only recording or expired footage is clearly labeled. No animation fills the gaps.
+
+You write, “She followed me when I shut the door and slipped inside as soon as I opened it.” Submit that once and you can check three things.
+
+- **The translation** now reads “I want to come in.” Expand it to see the original “I’m hungry.”
+- **The voiceprint dictionary** adds a meaning to this group of calls only if it passes both checks below. Otherwise the dictionary stays as it was.
+- **House rules** record only what you explicitly ask openMeow to remember. One trip through the door doesn’t mean she always wants in.
+
+You can correct a translation on your own. In a blind evaluation, two listeners label each clip independently. The two sets of records stay separate.
+
+What happens the next time she uses that meow to ask for dinner? openMeow groups **similar calls from the same cat** into a voiceprint cluster. One cluster of short meows can mean food, an open door or a game. Each meaning needs an example you’ve confirmed or an outcome the system has verified.
 
 All cats share one audio model, `ESP-AVES2`, with about **90 million parameters**. It turns a call into a list of **768 numbers**, a voiceprint that lets the system compare recordings. Each cat has her own clusters and meanings. A separate **20 KB** posture model recalibrates each time you fit the micro-saddle. Switching to the collar turns it off.
 
@@ -191,7 +215,9 @@ For purrs, precision and recall were **81.4% / 76.1%**. Precision tells us how o
 
 **What we’ve tested**
 
-- [x] On a phone or computer, you can replay a call, pick a meaning and correct an entry. Two listeners can label a recording independently before checking later footage.
+- [x] On a phone or computer, you can replay a call and pick a meaning. Two listeners can label a recording independently before checking later footage.
+- [x] In offline tests, we went from a one-sentence introduction to first-person translations and automatic playback. We also verified that the timeline logged an approach only after the device finished playing the owner’s recording and the cat was seen coming closer.
+- [x] We tested the full correction process offline, from reviewing pre-call snapshots to checking the translation, dictionary and house rules after one correction. Individual corrections stayed out of the two-listener blind evaluation set.
 - [x] The audio model took about **100 ms** to extract a voiceprint. In synthetic tests with fabric noise mixed in, purr rhythms correlated with the originals at **> 0.97**.
 - [x] In offline tests, the actions leading up to a meow helped distinguish its meanings. Interruptions stopped automatic checks. Long conversations produced summaries, questions about food and water drew only on recorded facts, and routines required checks across days and sessions.
 - [x] We finished the mechanical designs for Snap-Pod, the micro-saddle and collar. We tested device pairing, dock transfers and bowl weight checks in software.

@@ -19,25 +19,25 @@ const copy = {
         tab: 'Food bowl', title: 'Food or attention?', sound: 'Two short meows',
         context: 'The cat crouches beside the bowl. The last stable food weight was 42.0 g.',
         guesses: ['More food', 'Some company', 'Not sure yet'],
-        prediction: '“I’m hungry. My bowl’s almost empty!”',
-        reason: 'The call and posture match this cat’s usual request. The time lock cuts off all evidence after the call.',
+        prediction: '“I’m hungry.”',
+        reason: 'The call and posture match this cat’s usual request for food. The translation uses only what we knew when the call ended.',
         reading: '42.0 g → 38.4 g',
-        evidence: 'Both readings were stable, with no refill in 60 seconds. The change of −3.6 g meets the ≤ −2.0 g threshold. That supports eating. The first prediction stays unchanged.'
+        evidence: 'Both readings were steady, with no refill in 60 seconds. The 3.6 g drop meets the 2.0 g threshold for checking the prediction. We still need to see this cat alone at the bowl and rule out anyone handling it or another cat interfering before counting a meal or grams eaten.'
       },
       {
         tab: 'Front door', title: 'Out the door or time to play?', sound: 'One soft meow',
         context: 'A single room camera picks up a soft call by the front door. With no wearable, confidence is capped at 0.85.',
         guesses: ['Open the door', 'Play together', 'Not sure yet'],
-        prediction: 'Open the door 0.48 · Play with me 0.41',
-        reason: 'Too close to call. The two possibilities stay side by side for the owner to choose.',
+        prediction: '“Do I want you to open the door or play with me?”',
+        reason: 'Open the door (0.48) and play together (0.41) are close. You get to choose.',
         reading: 'No change in bowl weight',
-        evidence: 'The scale can’t settle this. Play the owner and teach one meaning with a tap. The original pair stays on record.'
+        evidence: 'The scale can’t settle this. Pick a meaning to try teaching it. The original pair stays on record.'
       },
       {
         tab: 'Quiet corner', title: 'What does a purr tell you?', sound: 'A low, pulsing purr',
         context: 'The cat moves away from the bowl and tucks its paws under its body. A low rumble continues.',
         guesses: ['Wants food', 'Settling down', 'Not sure yet'],
-        prediction: 'Purring, yet moving away from food',
+        prediction: '“I’m purring, but I’m moving away from my bowl.”',
         reason: 'There’s a 20–55 Hz rhythm, but the cat is loafing away from the bowl. Watch what happens next. A purr alone can’t tell us how the cat feels.',
         reading: 'The cat stays curled up',
         evidence: 'There’s no sign of eating. The mixed signals remain on record and the cat’s dictionary stays unchanged.'
@@ -46,8 +46,8 @@ const copy = {
         tab: 'New room', title: 'Who made that sound?', sound: 'Three thin, distant calls',
         context: 'In an unfamiliar room, a phone is playing nearby. The cat’s mouth is out of view.',
         guesses: ['This cat', 'Phone playback', 'Not sure yet'],
-        prediction: 'Not enough evidence',
-        reason: 'Possible speaker playback or an unfamiliar source. With no reliable match to this cat, we can’t put words in its mouth.',
+        prediction: '“I couldn’t make out that sound.”',
+        reason: 'The sound could be coming from the phone. We can’t tell if this cat made it.',
         reading: 'The phone goes quiet',
         evidence: 'The calls stop when playback stops. The source is uncertain, so this clip stays out of the cat’s dictionary.'
       }
@@ -73,37 +73,37 @@ const copy = {
         tab: '食盆旁', title: '它在催饭，还是想要你陪？', sound: '两声短喵',
         context: '猫蹲在食盆旁。食盆上次稳定净重为 42.0 g。',
         guesses: ['催饭添粮', '求陪互动', '还不确定'],
-        prediction: '“我饿啦，碗里快见底了”',
-        reason: '叫声和姿态都符合这只猫平时催饭的样子。物理时间锁把线索截在叫声结束时，首判看不到后续结果。',
+        prediction: '“我饿了。”',
+        reason: '叫声和姿态都像它平时催饭的样子。翻译只用到叫声结束时已经知道的事。',
         reading: '42.0 g → 38.4 g',
-        evidence: '60 秒内没有加粮，两端读数都稳定。净重变化 Δ = −3.6 g，符合 Δ ≤ −2.0 g 的核对条件，支持它吃过东西。首判记录保持不变。'
+        evidence: '60 秒内没人添粮，两次读数都稳定。碗里少了 3.6 g，超过核对这句翻译所需的 2.0 g。要记成它吃下的克数和顿数，还得确认期间没人动过碗、没有别的猫干扰，画面里也只有它在碗边。'
       },
       {
         tab: '玄关', title: '想开门，还是想找你玩？', sound: '一声轻喵',
         context: '房间相机在玄关录到一声轻叫。只有这一个来源，猫没戴穿戴设备，置信度上限为 0.85。',
         guesses: ['想开门', '想陪玩', '还不确定'],
-        prediction: '想让你开门 0.48 · 想让你陪玩 0.41',
-        reason: '两项得分接近，先把两种可能都告诉主人，请主人点选。',
+        prediction: '“你猜，我是想让你开门，还是想让你陪我玩？”',
+        reason: '开门（0.48）和陪玩（0.41）得分接近，两个意思都留给你选。',
         reading: '食盆重量没有变化',
-        evidence: '称重分不出这两种意思。试着当一回主人，点选一项教给这只猫，原来的两项候选照旧保留。'
+        evidence: '称重分不出这两种意思。试着点选一项教给它，原来的两项候选照旧保留。'
       },
       {
         tab: '角落', title: '听见呼噜，就能放心吗？', sound: '低沉、有节律的呼噜',
         context: '猫离开食盆，收起前爪，蜷在角落。耳边还有一阵低沉的颤音。',
         guesses: ['还想吃饭', '准备休息', '还不确定'],
-        prediction: '听到呼噜，猫却离开了食盆',
+        prediction: '“我还在打呼噜，可我正离开食盆。”',
         reason: '声音里有 20–55 Hz 的呼噜节律，猫却远离食盆、呈母鸡蹲。留意它接下来的状态，单凭呼噜无法判断它的感受。',
         reading: '猫依然蜷在角落',
-        evidence: '没有看到进食行为。两条矛盾线索一并保留，暂停更新这只猫的方言词典。'
+        evidence: '没有看到进食。两条线索都留下，先不更新这只猫的声纹词典。'
       },
       {
         tab: '陌生房间', title: '这一声从哪里来？', sound: '三声略显单薄的猫叫',
         context: '猫刚到陌生房间，旁边的手机正在外放。画面里看不到猫的嘴。',
         guesses: ['这只猫', '手机外放', '还不确定'],
-        prediction: '这一声没把握',
-        reason: '检出疑似外放或非本猫常态的声源，无法确认是它在叫。先不替猫说话。',
+        prediction: '“这一声，我也没听懂。”',
+        reason: '声音可能来自手机，还不能确定是这只猫在叫。',
         reading: '手机停播，叫声也停了',
-        evidence: '来源仍不确定。这段声音不写入这只猫的方言词典。'
+        evidence: '来源仍不确定。这段声音不写入这只猫的声纹词典。'
       }
     ]
   }
