@@ -34,7 +34,7 @@ After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop 
 *Design illustration. The cat wears just the micro-saddle and pod. The camera, magnetic dock and bowl scale stay in the room.*
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-v1.5-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.5">
+  <img src="https://img.shields.io/badge/Architecture-v1.6-006C60?style=flat-square&amp;labelColor=132C42" alt="Architecture: v1.6">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC_BY_4.0-24579E?style=flat-square&amp;labelColor=132C42" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Cat--Ear_Safe-0_Speakers_%C2%B7_0_Vibration-006C60?style=flat-square&amp;labelColor=132C42" alt="Cat-Ear Safe: 0 Speakers · 0 Vibration">
 </p>
@@ -52,7 +52,7 @@ After 60 seconds, the scale settles at 38.4 g. Nobody refilled the bowl. A drop 
 
 All you need is a phone or computer. Introduce your cat the way you would to a friend. “Chestnut is usually quiet, but the moment I close the door, she comes running.” There’s no form to fill out or list of personality types to choose from. If you leave out her age or sex, openMeow marks it as unknown.
 
-**A name is enough to start.** If that’s all openMeow knows, it leaves her personality field blank. Your cat speaks in the first person, in plain words and a neutral voice. You can add details or ask for a change like “Speak a little slower.” Over time, her calls, daily movements and your corrections shape both the way she phrases things and the distinctive synthesized voice you hear. The clues from the scene still determine what she means.
+**A name is enough to start.** If that’s all openMeow knows, it leaves her personality field blank. Your cat speaks in the first person, in plain words and a neutral voice. You can add details or ask for a change like “Speak a little slower.” Over time, her calls, daily movements and your corrections shape both the way she phrases things and a synthesized voice matched by sex and age group from **12 feline voice presets** (with no real human voice recordings). **Pitch and speaking speed adjust independently**, so raising or lowering the voice doesn’t speed it up or slow it down. The clues from the scene still determine what she means.
 
 Hold the record button in your browser or choose a video on your phone. Even a short meow will do. If she uses it for several things, you’ll see the possibilities side by side. If you switch on automatic playback on your phone or computer, **only new translations marked “Confirmed” on the first try are read aloud**. Old messages, later revisions, uncertain translations, timeline updates and answers to your questions stay quiet.
 
@@ -60,7 +60,7 @@ Hold the record button in your browser or choose a video on your phone. Even a s
 
 Record up to **15 seconds** of yourself calling her over the way you usually do. Say “Come here,” tap play and she’ll hear your own voice. You can pair a text reply with your usual recorded call. If you haven’t recorded one yet, openMeow asks you to do that first. It never generates an imitation of your voice. Replying leaves the translation alone.
 
-First, your phone or a companion speaker in the room has to confirm that the recording finished playing. Only then does openMeow watch for your cat to come closer. If it sees her approach in the next **60 seconds**, it adds one entry to her timeline. Otherwise it adds nothing.
+Once your phone or a companion speaker in the room confirms the recording finished playing, the reply is marked complete. If your cat walks over, heads to her bowl or calls back afterward, those reactions go onto the same timeline as ordinary observations, right when they happen, with no separate post-playback notice added.
 
 ### What a camera can tell you before the meow
 
@@ -159,6 +159,8 @@ You write, “She followed me when I shut the door and slipped inside as soon as
 
 You can correct a translation on your own. In a blind evaluation, two listeners label each clip independently. The two sets of records stay separate.
 
+Everyday onboarding and voice-tuning chats answer directly in one step without extra round trips. Before processing a “Wrong translation” report or updating personality and voice notes in the background, openMeow follows the time cutoff to look back at the original audio, movements, masked snapshots and existing voiceprints recorded before the call ended (`t_offset`). That check is read-only: it never peeks at later outcomes and makes no changes until the revision checks above take over.
+
 What happens the next time she uses that meow to ask for dinner? openMeow groups **similar calls from the same cat** into a voiceprint cluster. One cluster of short meows can mean food, an open door or a game. Each meaning needs an example you’ve confirmed or an outcome the system has verified.
 
 All cats share one audio model, `ESP-AVES2`, with about **90 million parameters**. It turns a call into a list of **768 numbers**, a voiceprint that lets the system compare recordings. Each cat has her own clusters and meanings. A separate **20 KB** posture model recalibrates each time you fit the micro-saddle. Switching to the collar turns it off.
@@ -216,8 +218,8 @@ For purrs, precision and recall were **81.4% / 76.1%**. Precision tells us how o
 **What we’ve tested**
 
 - [x] On a phone or computer, you can replay a call and pick a meaning. Two listeners can label a recording independently before checking later footage.
-- [x] In offline tests, we went from a one-sentence introduction to first-person translations and automatic playback. We also verified that the timeline logged an approach only after the device finished playing the owner’s recording and the cat was seen coming closer.
-- [x] We tested the full correction process offline, from reviewing pre-call snapshots to checking the translation, dictionary and house rules after one correction. Individual corrections stayed out of the two-listener blind evaluation set.
+- [x] Tested one-sentence onboarding, first-person translations, automatic playback, and **12 feline voice presets** matched by sex and age group with independent pitch and speed controls. Also verified that after a confirmed owner-voice playback, the cat’s later moves, meals and calls enter the same timeline (human listening comfort on speakers is still to be evaluated).
+- [x] Tested the full correction flow, from reviewing pre-call snapshots and read-only lookbacks before “Wrong translation” reports or background personality and voice updates, to checking the translation, dictionary and house rules after one edit. Everyday onboarding and voice chats stay single-step, and individual corrections stay out of the two-listener blind evaluation set.
 - [x] The audio model took about **100 ms** to extract a voiceprint. In synthetic tests with fabric noise mixed in, purr rhythms correlated with the originals at **> 0.97**.
 - [x] In offline tests, the actions leading up to a meow helped distinguish its meanings. Interruptions stopped automatic checks. Long conversations produced summaries, questions about food and water drew only on recorded facts, and routines required checks across days and sessions.
 - [x] We finished the mechanical designs for Snap-Pod, the micro-saddle and collar. We tested device pairing, dock transfers and bowl weight checks in software.
@@ -227,9 +229,22 @@ For purrs, precision and recall were **81.4% / 76.1%**. Precision tells us how o
 - [ ] Run blind tests of all 9 sound types with natural calls from homes with several cats. Follow individual cats across days to check records of door requests, play and drinks after meals. Look for mix-ups when cats swap bowls or someone adds food.
 - [ ] Build the Snap-Pod circuit board and both wearable prototypes. Measure weight, battery life and release force, then prototype a desktop voice companion.
 
+**100% Full-Stack Open-Source Commitment**
+
+openMeow is committed to releasing **100% of its software and hardware as open source**, including:
+
+- the multimodal translation and individual memory software, along with the multi-voice synthesis and web interaction app;
+- circuit schematics and bills of materials (BOM) for the 12.4 g Snap-Pod, magnetic dock and bowl scale;
+- 3D structural CAD drawings for both washable carriers (the air-ribbon micro-saddle and breakaway collar) and the waterproof enclosure;
+- low-level firmware for the pod, dock and scale.
+
+**From Cats to All-Animal Intent Recognition**
+
+Understanding each individual cat is the starting point. From there, openMeow will keep iterating and extending the method — sound, pre-call movements and checking later real reactions — together with lightweight, unobtrusive capture to canine companions, birds and exotic pets, eventually growing into a cross-species open-source community for all-animal intent recognition.
+
 Does your cat paw food onto the floor or wait for you to sit down before eating? Tell us what happened on [GitHub Issues](https://github.com/leo-good-staff/openMeow/issues). Please use text only and leave out personal details and identifiable images of your home.
 
-Use **Star** to bookmark this whitepaper for the trial results, or **Watch → Custom → Releases** to get updates.
+Use **Star** to bookmark this whitepaper for trial results, prototypes, open-source releases and cross-species updates, or **Watch → Custom → Releases** to get notified.
 
 ---
 
