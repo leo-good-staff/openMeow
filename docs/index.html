@@ -21,12 +21,15 @@
   <meta name="twitter:image" content="https://leo-good-staff.github.io/openMeow/assets/social-preview.png">
   <link rel="icon" href="./assets/logo.png">
   <link rel="stylesheet" href="./demo/style.css">
-  <script src="./demo/walkthrough.js" defer></script>
+  <script src="./demo/walkthrough.js" defer blocking="render"></script>
+  <script src="./demo/theater.js" defer blocking="render"></script>
+  <script src="./demo/cursors.js" defer blocking="render"></script>
 </head>
 <body>
   <header>
     <div class="wrap toolbar">
       <div class="brand"><img src="./assets/logo.png" width="40" height="40" alt="">openMeow</div>
+      <button id="replay-build" data-copy="build"></button>
       <div class="languages">
         <button lang="en" data-lang="en">English</button>
         <button lang="zh-CN" data-lang="zh-CN">简体中文</button>
@@ -46,6 +49,36 @@
       <div>
         <h2 id="overview-title" data-copy="overviewTitle"></h2>
         <p id="overview-description" data-copy="overviewDescription"></p>
+      </div>
+    </section>
+    <section data-theater aria-labelledby="theater-title">
+      <div class="stage-head">
+        <h2 id="theater-title"></h2>
+        <span data-time></span>
+        <button data-toggle aria-pressed="false"></button>
+      </div>
+      <div class="stage-body">
+        <div class="stage-scene">
+          <canvas width="1000" height="600" role="img"></canvas>
+          <span data-place></span>
+        </div>
+        <div class="stage-panel">
+          <div class="signals">
+            <div><span data-scale></span><strong data-weight></strong></div>
+            <div><span data-model></span><strong data-group></strong></div>
+            <canvas width="240" height="80" aria-hidden="true"></canvas>
+          </div>
+          <div class="translation">
+            <span data-cat></span>
+            <strong data-says></strong>
+            <span data-lesson></span>
+          </div>
+          <div class="check-line"><span data-check></span><div><i></i></div><span data-seconds></span></div>
+          <ul data-log><li></li><li></li><li></li></ul>
+        </div>
+      </div>
+      <div data-theater-bar>
+        <button></button><button></button><button></button><button></button><button></button>
       </div>
     </section>
     <nav id="cases">

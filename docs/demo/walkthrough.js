@@ -1,5 +1,6 @@
 const copy = {
   en: {
+    build: '✨ Replay build',
     subtitle: 'Interactive Case Walkthrough · Blind-Listening & +60s Verification',
     scope: 'Public recordings with illustrative timelines and readings. No live inference, sign-up, microphone or uploads.',
     overviewTitle: 'openMeow in 36 seconds',
@@ -56,6 +57,7 @@ const copy = {
     ]
   },
   'zh-CN': {
+    build: '✨ 重播搭页面',
     subtitle: '互动盲听体验台 · 听 3 秒原声先猜，再看 +60 秒怎么核对',
     scope: '公开猫声样本搭配示例时间线与读数。无需注册，不调用麦克风、不上传，也不做实时推理。',
     overviewTitle: '36 秒看懂 openMeow',
@@ -283,6 +285,7 @@ document.querySelectorAll('[data-lang]').forEach(button => button.onclick = () =
   url.searchParams.set('lang', lang);
   history.replaceState(null, '', url);
   render();
+  document.dispatchEvent(new Event('om-language'));
 });
 selectCase(0);
 if (location.hash === '#credits') byId('credits').open = true;
