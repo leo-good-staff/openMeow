@@ -10,35 +10,35 @@
   const media = [audio, video];
   const words = {
     en: {
-      title: 'Chestnut’s meows', play: '▶ Play', pause: 'Ⅱ Pause',
+      title: 'Chestnut’s meows', play: 'Play', pause: 'Pause',
       steps: ['Listen', 'Group', 'Check', 'Compare', 'Teach'],
-      places: ['07:15  ·  Breakfast', '23:08  ·  Study door', '15:36  ·  Snack cupboard'],
+      places: ['07:30  ·  Breakfast', '22:30  ·  Study door', '15:36  ·  Snack cupboard'],
       actions: ['Chestnut walks up to the empty bowl.', 'Chestnut looks up and meows.',
         'The bowl gets lighter after breakfast.', 'Chestnut sits by the door, meowing.',
         'Chestnut rubs against the cupboard.', 'Chestnut smiles.'],
       scale: 'Bowl scale', model: 'General Multimodal Model', cat: 'Chestnut’s Mini Model',
       groups: ['Audio + scene frames…', '2 short calls + bowl frames', '2 short calls + eating frames',
         'Same call + door frames', 'Soft trill + cupboard frames'],
-      lines: ['What does she want?', '“Breakfast, please!”', '“Breakfast, please!”', '“Let me in?”', '“Something tasty?”', '“Freeze-dried treats!”'],
-      lesson: 'Teach “Treats!”', check: '+60s check',
-      logs: ['Chestnut heads to the bowl', 'She looks up', 'Two short calls detected',
-        'Similar calls grouped together', 'Her usual request for food', 'Food served · 42.0 g',
-        'Watching the bowl for 60 seconds', '2.0 g left in the bowl', 'Same call, late at night',
-        'She waits by the study door', 'A different guess this time', 'A trill by the cupboard',
-        'She rubs her cheek on the door', 'You tell us she wants treats', 'Saved for Chestnut next time']
+      lines: ['What does she want?', '“It’s time to fill my bowl.”', '“It’s time to fill my bowl.”', '“Open up. I want to come in.”', '“I want that one up there.”', '“I want the freeze-dried treats.”'],
+      lesson: 'Teach “Treats”', check: '+60s check',
+      logs: ['Chestnut heads to the bowl', 'She looks up', 'She meows twice',
+        'These two meows sound alike', 'This is how she asks for food', 'You put 42.0 g in her bowl',
+        'We watch the bowl for 60 seconds', 'There’s 2.0 g left in the bowl', 'That night, she meows again',
+        'She waits by the study door', 'This time she wants to come in', 'She trills by the cupboard',
+        'She rubs the cupboard door', 'You point out the bag on top', 'We add it to Chestnut’s dictionary']
     },
     'zh-CN': {
-      title: '栗子的喵声小剧场', play: '▶ 播放', pause: 'Ⅱ 暂停',
-      steps: ['听叫声', '归声纹', '看核对', '换场景', '教一句'],
-      places: ['07:15  ·  早餐时间', '23:08  ·  书房门口', '15:36  ·  零食柜旁'],
+      title: '栗子的喵声小剧场', play: '播放', pause: '暂停',
+      steps: ['听叫声', '比声音', '看克重', '换场景', '教一句'],
+      places: ['07:30  ·  早餐时间', '22:30  ·  书房门口', '15:36  ·  零食柜旁'],
       actions: ['栗子走近空碗', '栗子仰头喵喵叫', '早餐后碗里的粮变少了', '栗子蹲在书房门缝前叫', '栗子蹭着零食柜', '栗子开心地眯起眼睛'],
       scale: '饭碗称重垫', model: '通用多模态大模型', cat: '栗子的专属小模型',
       groups: ['听声音 + 看画面…', '两声短喵 + 空碗画面', '两声短喵 + 吃粮画面', '同样短喵 + 门缝画面', '短促颤音 + 蹭柜画面'],
-      lines: ['它想说什么？', '“早饭好了吗？”', '“早饭好了吗？”', '“让我进去吧？”', '“想吃点什么？”', '“我想吃冻干！”'],
-      lesson: '教它：馋冻干啦', check: '+60 秒核对',
-      logs: ['栗子走向空碗', '它仰起了头', '听到两声短喵', '相似的叫声归到一组', '栗子平常这样叫是想吃饭',
-        '添好早餐，碗里有 42.0 克', '看看接下来 60 秒发生了什么', '碗里还剩 2.0 克', '深夜又听到了同样的叫声',
-        '栗子蹲在书房门缝前', '这回它可能想进书房', '零食柜旁传来一声颤音', '栗子用脸蹭了蹭柜门', '你说它是馋冻干了', '下回还记得栗子的这声喵']
+      lines: ['它想说什么？', '“早饭时间到了，碗是空的。”', '“早饭时间到了，碗是空的。”', '“开门，我要进来待着。”', '“我想要上面那个。”', '“想要柜顶那袋冻干。”'],
+      lesson: '教一句「想吃冻干」', check: '+60 秒核对',
+      logs: ['栗子走向空碗', '它仰起了头', '栗子短短地叫了两声', '这两声和它以前催饭时很像', '它大概是在等早饭',
+        '你给栗子添了 42.0 克粮', '看看接下来 60 秒发生了什么', '碗里还剩 2.0 克', '夜里，栗子又这样叫了一声',
+        '栗子蹲在书房门缝前', '这回它可能想进书房', '零食柜旁传来一声短促的颤音', '栗子用脸蹭了蹭柜门', '你指了指柜顶那袋冻干', '这次的意思记进了栗子的词典']
     }
   };
   const times = [0, 1.4, 2, 3.2, 4.4, 6.4, 6.9, 9.1, 9.6, 10.4, 11.4, 12.8, 13.4, 14.5, 15];

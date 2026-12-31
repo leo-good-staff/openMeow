@@ -2,8 +2,8 @@
   const replay = byId('replay-build');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const names = {
-    en: ['12g Silent Pod', 'Pre-call Scene', 'Bowl Scale', 'General Multimodal Model', "Cat's Mini Model", '12 Cat Voices', '+60s Check', 'Personal Memory'],
-    'zh-CN': ['12克无声小豆', '叫前画面', '饭碗称重垫', '通用多模态大模型', '栗子的专属小模型', '12种猫咪声线', '+60秒核对', '专属记忆']
+    en: ['12g Silent Pod', 'Before the Meow', 'Bowl Scale', 'General Multimodal Model', 'Chestnut’s Mini Model', '12 Cat Voices', '+60s Check', 'Chestnut’s Dictionary'],
+    'zh-CN': ['12克无声小豆', '叫前画面', '饭碗称重垫', '通用多模态大模型', '栗子的专属小模型', '12 种猫咪声线', '+60 秒核对', '栗子的词典']
   };
   const colors = ['#207961', '#3867bf', '#ba5125', '#8550b7', '#bf4066', '#077c97', '#996110', '#4c782c'];
   const question = byId('question');
