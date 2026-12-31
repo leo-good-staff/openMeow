@@ -2,6 +2,8 @@ const copy = {
   en: {
     subtitle: 'Interactive Case Walkthrough · Blind-Listening & +60s Verification',
     scope: 'Public recordings with illustrative timelines and readings. No live inference, sign-up, microphone or uploads.',
+    overviewTitle: 'openMeow in 36 seconds',
+    overviewDescription: 'Watch how openMeow uses a cat’s actions and habits to tell two similar meows apart (Chinese captions).',
     cta: 'View Whitepaper & ★ Star on GitHub',
     benchmarks: 'Read Section 03 Benchmarks →', benchmarkId: '03-benchmarks-why-we-rejected-two-shortcuts',
     illustration: 'Design illustration', before: 'Before the call', first: 'First prediction', check: 'Independent check', later: '+60 s',
@@ -56,6 +58,8 @@ const copy = {
   'zh-CN': {
     subtitle: '互动盲听体验台 · 听 3 秒原声先猜，再看 +60 秒怎么核对',
     scope: '公开猫声样本搭配示例时间线与读数。无需注册，不调用麦克风、不上传，也不做实时推理。',
+    overviewTitle: '36 秒看懂 openMeow',
+    overviewDescription: '两声喵叫听起来几乎一样，看看 openMeow 如何结合这只猫的动作和习惯，分辨它想说什么。',
     cta: '查看完整架构白皮书并在 GitHub 点 ★ Star 收藏',
     benchmarks: '查看第 03 节实验数据 →', benchmarkId: '03-实测说话为什么放弃两条捷径',
     illustration: '设计示意图', before: '叫声前的现场', first: '当时的首判', check: '独立核对', later: '+60 秒',
@@ -111,6 +115,7 @@ const copy = {
 
 const byId = id => document.getElementById(id);
 const audio = document.querySelector('audio');
+const video = document.querySelector('video');
 const whitepaperLinks = document.querySelectorAll('a.cta');
 const repository = whitepaperLinks[0].href;
 const cases = [...document.querySelectorAll('#cases button')];
@@ -182,11 +187,13 @@ function animate() {
   updatePlayer();
   if (!audio.paused) frame = requestAnimationFrame(animate);
 }
+video.addEventListener('play', () => audio.pause());
 audio.addEventListener('play', () => { cancelAnimationFrame(frame); animate(); });
 audio.addEventListener('pause', () => { cancelAnimationFrame(frame); updatePlayer(); });
 audio.addEventListener('ended', updatePlayer);
 audio.addEventListener('error', () => { byId('error').hidden = false; });
 function play() {
+  video.pause();
   byId('error').hidden = true;
   if (audio.error) loadTrack();
   audio.play().catch(error => {
