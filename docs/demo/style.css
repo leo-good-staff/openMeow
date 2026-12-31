@@ -163,10 +163,10 @@ li { margin-block: 5px; }
 .stage-scene canvas { display: block; width: 100%; }
 [data-place] { position: absolute; top: 12px; left: 12px; background: #143936df; padding: 5px 12px; border-radius: 18px; font-size: 13px; font-weight: 600; }
 .stage-panel { padding-right: 10px; min-width: 0; }
-.signals { display: grid; grid-template-columns: 28% 1fr 24%; }
+.signals { display: grid; grid-template-columns: auto 1fr 32%; gap: 10px; }
 [data-seconds] { min-width: 4ch; text-align: right; }
 .signals span, .translation span, .check-line { font-size: 13px; color: var(--foam); }
-.signals strong { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+.signals strong { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
 .signals [data-weight] { color: var(--amber); }
 .signals canvas { width: 100%; }
 .translation { position: relative; margin: 14px 0; padding: 10px 16px; background: #dcf3e8; border-radius: 14px 14px 14px 3px; color: var(--ink); }
@@ -184,10 +184,15 @@ li { margin-block: 5px; }
 [data-theater-bar] button { position: relative; padding: 13px 1px 4px; font-size: 14px; color: var(--foam); }
 [data-theater-bar] button::before { content: ''; height: 4px; position: absolute; inset: 0 0 auto; border-radius: 4px; background: linear-gradient(to right, var(--amber) var(--fill), #ffffff26 var(--fill)); }
 [data-theater-bar] [aria-current] { color: var(--amber); }
+@media (max-width: 1100px) {
+  .signals { gap: 4px 8px; grid-template-columns: 1fr 43%; }
+  .signals > div:first-child { display: flex; align-items: center; gap: 8px; }
+  .signals canvas { grid-area: 1 / 2 / 3 / 3; }
+  :lang(en) [data-group] { min-height: 3em; text-wrap: balance; }
+}
 @media (max-width: 980px) {
   .toolbar { flex-wrap: wrap; gap: 8px; }
   .stage-body { gap: 12px; }
-  .signals { gap: 6px; grid-template-columns: 26% 1fr 18%; }
   .translation { padding: 9px; }
   .translation strong { font-size: 16px; }
   .translation [data-lesson] { top: 6px; right: 5px; font-size: 11px; padding: 4px; }

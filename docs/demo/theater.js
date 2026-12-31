@@ -16,8 +16,9 @@
       actions: ['Chestnut walks up to the empty bowl.', 'Chestnut looks up and meows.',
         'The bowl gets lighter after breakfast.', 'Chestnut sits by the door, meowing.',
         'Chestnut rubs against the cupboard.', 'Chestnut smiles.'],
-      scale: 'Bowl scale', model: 'General Audio Model', cat: 'Chestnut’s Mini Model',
-      groups: ['Listening…', 'Two short calls', 'Two short calls', 'Two short calls', 'A little trill'],
+      scale: 'Bowl scale', model: 'General Multimodal Model', cat: 'Chestnut’s Mini Model',
+      groups: ['Audio + scene frames…', '2 short calls + bowl frames', '2 short calls + eating frames',
+        'Same call + door frames', 'Soft trill + cupboard frames'],
       lines: ['What does she want?', '“Breakfast, please!”', '“Breakfast, please!”', '“Let me in?”', '“Something tasty?”', '“Freeze-dried treats!”'],
       lesson: 'Teach “Treats!”', check: '+60s check',
       logs: ['Chestnut heads to the bowl', 'She looks up', 'Two short calls detected',
@@ -31,8 +32,8 @@
       steps: ['听叫声', '归声纹', '看核对', '换场景', '教一句'],
       places: ['07:15  ·  早餐时间', '23:08  ·  书房门口', '15:36  ·  零食柜旁'],
       actions: ['栗子走近空碗', '栗子仰头喵喵叫', '早餐后碗里的粮变少了', '栗子蹲在书房门缝前叫', '栗子蹭着零食柜', '栗子开心地眯起眼睛'],
-      scale: '饭碗称重垫', model: '通用听觉大模型', cat: '栗子的专属小模型',
-      groups: ['听叫声…', '两声短喵一组', '两声短喵一组', '两声短喵一组', '短促的颤音'],
+      scale: '饭碗称重垫', model: '通用多模态大模型', cat: '栗子的专属小模型',
+      groups: ['听声音 + 看画面…', '两声短喵 + 空碗画面', '两声短喵 + 吃粮画面', '同样短喵 + 门缝画面', '短促颤音 + 蹭柜画面'],
       lines: ['它想说什么？', '“早饭好了吗？”', '“早饭好了吗？”', '“让我进去吧？”', '“想吃点什么？”', '“我想吃冻干！”'],
       lesson: '教它：馋冻干啦', check: '+60 秒核对',
       logs: ['栗子走向空碗', '它仰起了头', '听到两声短喵', '相似的叫声归到一组', '栗子平常这样叫是想吃饭',
@@ -177,14 +178,42 @@
     ctx.restore();
   }
 
-  function trace({at, call}) {
-    signal.clearRect(0, 0, 240, 80);
-    for (let i = 0; i < 30; i++) {
+  let previewStep;
+  function trace(s) {
+    const {at, call, step, place} = s;
+    signal.clearRect(0, 0, 90, 80);
+    for (let i = 0; i < 13; i++) {
       const wave = Math.abs(Math.sin(i * 3.6 - at * 9) * Math.cos(i * 0.3 + at * 4));
-      const height = 4 + wave * (call ? 68 : 22);
+      const height = 5 + wave * (call ? 68 : 28);
       signal.fillStyle = call && wave > 0.4 ? '#ffcd88' : '#86d6c6';
-      signal.fillRect(i * 8, 40 - height / 2, 4, height);
+      signal.fillRect(i * 7, 40 - height / 2, 4, height);
     }
+    if (previewStep === step) return;
+    previewStep = step;
+    signal.clearRect(90, 0, 150, 80);
+    signal.fillStyle = cream;
+    signal.fillRect(96, 38, 20, 4);
+    signal.fillRect(104, 30, 4, 20);
+
+    // Capture the quiet scene before drawing the live action. Check shows breakfast.
+    room({...s, check: 0});
+    cat({...s, at: 1.5, walk: 1, call: false, taught: false});
+    function still(x, left, top, size) {
+      signal.beginPath();
+      signal.roundRect(x, 12, 54, 56, 7);
+      signal.save();
+      signal.clip();
+      signal.imageSmoothingQuality = 'high';
+      signal.drawImage(scene, left * 2, top * 2, size * 2, size * 2, x, 12, 54, 56);
+      signal.restore();
+      signal.strokeStyle = cream;
+      signal.lineWidth = 2;
+      signal.stroke();
+    }
+    still(124, 137, 47, 232);
+    if (place === 1) still(184, 248, 12, 235);
+    else if (place === 2) still(184, 268, 25, 222);
+    else still(184, 305, 136, 159);
   }
 
   let at = 0, stopAt = 16, frame, last, origin, beat;
@@ -200,9 +229,9 @@
     const t = words[lang];
     ctx.setTransform(2, 0, 0, 2, 0, 0);
     ctx.lineCap = 'round';
+    trace(s);
     room(s);
     cat(s);
-    trace(s);
     if (beat !== s.log) {
       beat = s.log;
       scene.setAttribute('aria-label', t.actions[s.line]);

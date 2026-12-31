@@ -2,8 +2,8 @@
   const replay = byId('replay-build');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const names = {
-    en: ['12g Silent Pod', 'Pre-call Scene', 'Bowl Scale', 'General Audio Model', "Cat's Mini Model", '12 Cat Voices', '+60s Check', 'Personal Memory'],
-    'zh-CN': ['12克无声小豆', '叫前画面', '饭碗称重垫', '通用听觉大模型', '栗子的专属小模型', '12种猫咪声线', '+60秒核对', '专属记忆']
+    en: ['12g Silent Pod', 'Pre-call Scene', 'Bowl Scale', 'General Multimodal Model', "Cat's Mini Model", '12 Cat Voices', '+60s Check', 'Personal Memory'],
+    'zh-CN': ['12克无声小豆', '叫前画面', '饭碗称重垫', '通用多模态大模型', '栗子的专属小模型', '12种猫咪声线', '+60秒核对', '专属记忆']
   };
   const colors = ['#207961', '#3867bf', '#ba5125', '#8550b7', '#bf4066', '#077c97', '#996110', '#4c782c'];
   const question = byId('question');
@@ -18,12 +18,14 @@
     return el;
   }
   function team(count = 8) {
-    return names[lang].slice(0, count).map((name, i) => {
+    const hands = names[lang].slice(0, count).map((name, i) => {
       const hand = make('om-hand');
       hand.style.setProperty('--color', colors[i]);
       make('om-tag', hand).textContent = name;
       return hand;
     });
+    hands.forEach(hand => { hand.tagWidth = hand.firstChild.offsetWidth; });
+    return hands;
   }
   const rect = el => el.getBoundingClientRect();
   const clamp = x => Math.min(1, Math.max(0, x));
@@ -34,7 +36,8 @@
   }
   function point(hand, x, y, tool = '') {
     move(hand, x, y);
-    hand.className = 'om-hand ' + tool + (x > innerWidth - 145 || (x > 145 && x < innerWidth / 3) ? ' om-left' : '');
+    const left = x + 15 + hand.tagWidth > innerWidth || (x > hand.tagWidth + 6 && x < innerWidth / 3);
+    hand.className = 'om-hand ' + tool + (left ? ' om-left' : '');
   }
   function selection() {
     const box = make('om-box');
